@@ -1,0 +1,91 @@
+{
+  "marca": {
+    "nome": "Bella Mix",
+    "logoCompleta": "assets/logo-bellamix-branca.png",
+    "logoBranca": "assets/borboleta-bellamix-branca.png",
+    "slogan": "Você mais Bella Mix!"
+  },
+  "contato": {
+    "instagram": "bellamix10",
+    "instagramConfirmado": true,
+    "whatsappMensagem": "Olá, Bella Mix! Vim pelo site e quero tirar uma dúvida.",
+    "instagramContas": [
+      {
+        "usuario": "bellamix10",
+        "lojas": "Guaratiba e Paciência"
+      },
+      {
+        "usuario": "bellamixcg",
+        "lojas": "ParkShopping Campo Grande"
+      }
+    ]
+  },
+  "inicio": {
+    "titulo": "Da nossa loja pra você.",
+    "texto": "Maquiagem, cuidados e acessórios em três lojas na Zona Oeste do Rio. Qualquer produto por R$ 10,00."
+  },
+  "destaque": {
+    "linha1": "Você sabia",
+    "linha2": "que na",
+    "marca": "Bella Mix",
+    "grande": "Qualquer produto",
+    "preco": "é R$ 10,00?!",
+    "confirmado": true
+  },
+  "historia": {
+    "chamada": "Nossa história",
+    "titulo": "Assistir o vídeo",
+    "videoUrl": "https://www.instagram.com/reel/DZfmX2QzoFg/",
+    "capa": ""
+  },
+  "instagram": {
+    "chamada": "Instagram oficial",
+    "titulo": "Ver as novidades",
+    "foto": ""
+  },
+  "clube": {
+    "titulo": "Clube Bella Mix",
+    "texto": "Pontos e vantagens em breve"
+  },
+  "lojas": [
+    {
+      "nome": "Guaratiba",
+      "regiao": "Guaratiba · Rio",
+      "endereco": "Estrada da Pedra, 4930, Loja 1 · Guaratiba, Rio de Janeiro",
+      "horario": [
+        "Seg a sáb: 9h às 21h",
+        "Dom: 9h às 17h"
+      ],
+      "foto": "",
+      "mapa": "Estrada da Pedra, 4930, Guaratiba, Rio de Janeiro - RJ",
+      "instagram": "bellamix10",
+      "whatsapp": "5521969199623"
+    },
+    {
+      "nome": "Paciência",
+      "regiao": "Paciência · Rio",
+      "endereco": "Estrada Santa Eugênia, 1375, Loja C · Paciência, Rio de Janeiro",
+      "horario": [
+        "Seg a sáb: 9h às 21h",
+        "Dom: 9h às 17h"
+      ],
+      "foto": "",
+      "mapa": "Estrada Santa Eugênia, 1375, Paciência, Rio de Janeiro - RJ",
+      "instagram": "bellamix10",
+      "whatsapp": "5521971471281"
+    },
+    {
+      "nome": "ParkShopping Campo Grande",
+      "regiao": "Campo Grande · Rio",
+      "endereco": "Estrada do Monteiro, 1200, Loja 101J · ParkShopping Campo Grande, Rio de Janeiro",
+      "horario": [
+        "Seg a sáb: 10h às 22h",
+        "Dom: 13h às 21h"
+      ],
+      "foto": "",
+      "mapa": "ParkShopping Campo Grande, Estrada do Monteiro, 1200, Campo Grande, Rio de Janeiro - RJ",
+      "instagram": "bellamixcg",
+      "whatsapp": "5521995612164"
+    }
+  ]
+}

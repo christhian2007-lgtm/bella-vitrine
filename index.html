@@ -276,7 +276,10 @@ function render(c){
   </div></footer>`;
 }
 
-fetch('config.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(() => {
+// Conteúdo publicado pelo Bella Anjo (botão Publicar). Se ainda não houver, usa o config.json deste site.
+const PUBLICADO = 'https://iutpfqjkrpyblvtdzaza.supabase.co/storage/v1/object/public/vitrine-publico/vitrine.json';
+const pegar = (u) => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000)).catch(() => pegar('config.json')).then(render).catch(() => {
   document.getElementById('site').innerHTML = '<p style="padding:80px 16px;text-align:center;color:#9E2A5E">Não foi possível carregar o arquivo config.json. Confira se ele está na mesma pasta da página.</p>';
 });
 </script>

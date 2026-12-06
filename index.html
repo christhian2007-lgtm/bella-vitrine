@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BG1/FXO51GtVcYrQiWSxjwrsSTXF8fSVp5NGJJ8y/1E='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kOd1oH5ed5Y5FfQWvbWAWh88asnpVqsm5b3aM6KFo0Q='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -203,7 +203,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 /* Barra de abas (vidro sobre o vinho, estilo Orla) */
 .tabs{position:fixed;z-index:35;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
 .tabs .wrap{display:flex;justify-content:center}
-.tabbar{pointer-events:auto;width:100%;max-width:520px;height:var(--tab-h);padding:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-radius:999px;
+.tabbar{pointer-events:auto;width:100%;max-width:520px;height:var(--tab-h);padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:999px;
   background:linear-gradient(135deg,rgba(201,58,120,.94),rgba(143,31,85,.94));border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
 .tab{position:relative;display:grid;place-items:center;align-content:center;gap:2px;border-radius:999px;color:rgba(255,255,255,.86);font-size:11px;white-space:nowrap;font-weight:600;border:1px solid transparent}
 .tab .i{width:21px;height:21px}
@@ -676,7 +676,6 @@ function render(raw) {
   <nav class="tabs" aria-label="Menu"><div class="wrap"><div class="tabbar">
     <button class="tab" data-aba="inicio">${IC.home}Início</button>
     <button class="tab" data-aba="buscar">${IC.search}Buscar</button>
-    <button class="tab" data-aba="sobre">${IC.info}Sobre nós</button>
     <button class="tab" data-sacola>${IC.bag}Sacola<span class="badge" data-nsacola hidden>0</span></button>
     <button class="tab" data-aba="perfil">${IC.user}Perfil</button>
   </div></div></nav>

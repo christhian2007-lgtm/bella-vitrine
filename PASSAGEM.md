@@ -18,3 +18,16 @@
 - Tirar: texto 3D, pedestal, pérolas, faixa correndo, letra itálica decorativa, excesso de dourado.
 - Manter: logo e borboleta oficiais, catálogo, sacola, retirada/entrega e pedido para o Bella Atendimento (a lógica do script pode ser reaproveitada).
 - Pedir à dona um print do app da ORLA (não está no GitHub).
+
+## Referências enviadas pela dona (06/12, 03:51)
+1. **Layout igual ao app da ORLA** (cardápio da Orla Pizzaria): barra de cima com logo + nome da seção + botão de busca;
+   fileira de filtros (Tudo, Promoção, categorias, Favoritos); barra de abas embaixo em vidro (Início, Buscar, Favoritos, Sacola, Perfil);
+   folha da sacola subindo de baixo; "Perfil" com capa, logo redonda, números (sabores, favoritos), texto e informações.
+   Na Bella: cores do Bella Anjo (claro, rosa e vinho, alto contraste), não o azul da Orla.
+2. **Produtos sempre 2 por linha** (grade de 2 colunas, cartões maiores com foto), em qualquer tela.
+3. **Menu de vídeos** (referência: shopluanamontenegro.com, "Descubra cada detalhe em vídeo"):
+   carrossel horizontal de vídeos em pé, cada um com etiqueta do produto (miniatura, nome, preço);
+   ao tocar abre em tela cheia estilo Stories (tocar à direita = próximo, à esquerda = volta; aviso "Toque para navegar" na 1ª vez),
+   botão de som, botões laterais (curtir, compartilhar, WhatsApp) e cartão do produto com "Adicionar à sacola".
+   A dona vai mandar a ideia dos vídeos. Precisa decidir onde guardar os vídeos (Storage grátis do Supabase do Quero Comprar)
+   e criar no Quero Comprar o cadastro de vídeo ligado ao produto (debater antes; migration só aditiva).

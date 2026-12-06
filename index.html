@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qRoC/B/8VdRwz06vhktrC4iNOW2yYrR+kpt/aAKMAtg='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uwSoRS3z12DryZCgdnWGMw9kzZV2LIHMrk6iiF3VjlY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -399,7 +399,8 @@ const texto = (v, max) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u00
 const seguro = (s) => /^[a-z0-9:/._%-]+$/i.test(s) && !s.includes('..');
 const foto = (v) => { const s = texto(v, 300); return (s.startsWith(SUPA + 'fotos/') && seguro(s)) || /^assets\/[a-z0-9._-]+\.(png|jpg|webp)$/i.test(s) ? s : ''; };
 const midia = (v) => { const s = texto(v, 300); return ((s.startsWith(SUPA) || s.startsWith(QC_PUB)) && seguro(s)) || /^assets\/[a-z0-9._-]+\.(mp4|webm|jpg|png|webp)$/i.test(s) ? s : ''; };
-const qcFoto = (p) => (typeof p === 'string' && /^[a-z0-9/_.-]{3,200}$/.test(p) && !p.includes('..') ? QC_PUB + 'produtos/' + p : '');
+const qcFoto = (p) => (typeof p !== 'string' || !/^[a-z0-9/_.-]{3,200}$/.test(p) || p.includes('..') ? '' : /^bella\/fotos\/produtos\/[0-9a-f-]{36}\.jpg$/.test(p) ? SUPA + p.slice(6) : p.startsWith('bella/') ? '' : QC_PUB + 'produtos/' + p);
+const qcVideo = (p) => (typeof p === 'string' && /^bella\/videos\/produtos\/[0-9a-f-]{36}\.mp4$/.test(p) ? SUPA + p.slice(6) : '');
 const whats = (v) => { const d = String(v == null ? '' : v).replace(/\D/g, ''); return /^55\d{10,11}$/.test(d) ? d : ''; };
 const insta = (v) => { const s = texto(v, 30).replace(/^@/, '').toLowerCase(); return /^[a-z0-9._]{1,30}$/.test(s) ? s : ''; };
 const lista = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
@@ -452,16 +453,20 @@ const hoje = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Pau
 const promoAtiva = (p) => !!p.promo_active && p.promo_price != null && !(p.promo_from && p.promo_from > hoje()) && !(p.promo_until && p.promo_until < hoje());
 const qcGet = (path) => fetch(QC + '/rest/v1/' + path, { headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY }, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
-function limparCatalogo(prods, vars, cats, lojas) {
+function limparCatalogo(prods, vars, cats, lojas, estoque) {
   const P = lista(prods, 2000).map((p) => ({
     id: uuid(p.id), nome: texto(p.name, 150), marca: texto(p.brand, 80), desc: texto(p.description, 2000), cat: uuid(p.category_id),
     preco: Number(p.price) || 0, promo: promoAtiva(p) ? Number(p.promo_price) : null, foto: qcFoto(p.image_path), tem: !!p.in_stock,
-    destaque: p.highlight === 'lancamento' || p.highlight === 'promocao' ? p.highlight : ''
+    destaque: p.highlight === 'lancamento' || p.highlight === 'promocao' ? p.highlight : '',
+    video: qcVideo(p.video_path), videoCapa: qcFoto(p.video_poster), videoTitulo: texto(p.video_title, 60), ordem: Number(p.highlight_sort) || 0
   })).filter((p) => p.id && p.nome && p.preco > 0);
   const V = lista(vars, 5000).map((v) => ({ id: uuid(v.id), pid: uuid(v.product_id), nome: texto(v.name, 60), cor: cor(v.color_hex), foto: qcFoto(v.image_path), tem: !!v.in_stock })).filter((v) => v.id && v.pid && v.nome);
   const C = lista(cats, 60).map((c) => ({ id: uuid(c.id), nome: texto(c.name, 60) })).filter((c) => c.id && c.nome && P.some((p) => p.cat === c.id));
   const L = lista(lojas, 20).map((s) => ({ id: texto(s.id, 40).replace(/[^a-z0-9-]/g, ''), nome: texto(s.name, 80), endereco: texto(s.address, 200), retira: !!s.pickup, entrega: !!s.delivery, notaEntrega: texto(s.delivery_note, 200), ok: !!whats(s.whatsapp) })).filter((s) => s.id && s.nome);
-  return { P, V, C, L };
+  // Disponível por loja (produtos da Central da Loja): chave produto|cor|loja
+  const D = new Set(lista(estoque, 20000).filter((x) => x && x.available === true).map((x) => `${uuid(x.product_id)}|${uuid(x.variant_id)}|${texto(x.store_id, 40)}`));
+  const Dp = new Set(lista(estoque, 20000).map((x) => uuid(x && x.product_id)));
+  return { P, V, C, L, D, Dp };
 }
 const ERR = {
   consent_required: 'Para enviar o pedido, aceite o uso dos seus dados.',
@@ -479,7 +484,7 @@ const ERR = {
 };
 
 // ---------- Estado ----------
-const S = { c: null, cat: { P: [], V: [], C: [], L: [] }, carregou: false, aba: 'inicio', filtro: '', busca: '',
+const S = { c: null, cat: { P: [], V: [], C: [], L: [], D: new Set(), Dp: new Set() }, carregou: false, aba: 'inicio', filtro: '', busca: '',
   paginas: {}, sacola: guarda.get('bm-sacola', {}), favs: guarda.get('bm-favs', []), loja: guarda.get('bm-loja', ''), como: 'retirada' };
 if (typeof S.sacola !== 'object' || Array.isArray(S.sacola)) S.sacola = {};
 if (!Array.isArray(S.favs)) S.favs = [];
@@ -525,6 +530,15 @@ function filtrados() {
 }
 function grade(lista0, vazioHtml) { return S.carregou ? (lista0.length ? lista0.map(cartao).join('') : vazioHtml) : esqueleto(); }
 
+
+// Produto da Central da Loja só pode ser pedido na loja que ainda tem cota on-line (o servidor confere de novo).
+const lojaTem = (l, loja) => !S.cat.Dp.has(l.p.id) || S.cat.D.has(`${l.p.id}|${l.v ? l.v.id : ''}|${loja}`);
+function todosVideos() {
+  const doCatalogo = S.cat.P.filter((p) => p.video && p.tem).sort((a, b) => a.ordem - b.ordem)
+    .map((p) => ({ url: p.video, capa: p.videoCapa || p.foto, produto: p.id, titulo: p.videoTitulo }));
+  return [...doCatalogo, ...S.c.videos].slice(0, 20);
+}
+
 // ---------- Opções por página (painel do Quero Comprar): só "Tudo" liga vídeos e destaques de preço por padrão ----------
 const paginaAtual = () => (S.filtro === '' ? 'tudo' : S.filtro);
 const opcoes = () => { const o = S.paginas[paginaAtual()]; return o ? o : paginaAtual() === 'tudo' ? { videos: true, prices: true } : { videos: false, prices: false }; };
@@ -553,11 +567,11 @@ function desenhar() {
     const ofertas = S.cat.P.filter((p) => p.tem && p.promo != null);
     const so = document.getElementById('sec-ofertas'); so.hidden = !op.prices || !ofertas.length;
     document.getElementById('g-ofertas').innerHTML = ofertas.slice(0, 10).map(cartao).join('');
-    const vids = op.videos ? c.videos : [];
+    const vids = op.videos ? todosVideos() : [];
     document.getElementById('sec-videos').hidden = !vids.length;
     document.getElementById('vrail').innerHTML = vids.map((v, i) => { const p = m.get(v.produto);
       return `<button class="vcard" data-video="${i}" aria-label="Ver vídeo${p ? ' de ' + esc(p.nome) : ''}">
-        ${v.capa ? `<img class="cv" src="${esc(v.capa)}" alt="">` : `<video src="${esc(v.url)}#t=0.1" muted playsinline preload="metadata"></video>`}
+        ${v.capa ? `<img class="cv" src="${esc(v.capa)}" alt="" loading="lazy" decoding="async">` : `<video src="${esc(v.url)}#t=0.1" muted playsinline preload="metadata"></video>`}
         <span class="play vidro">${IC.play}</span>
         ${p ? `<span class="vtag"><span class="th">${ph(p.foto, '')}</span><span><b>${esc(p.nome)}</b><em>${brl(precoCartao(p))}</em></span></span>` : ''}
       </button>`; }).join('');
@@ -958,7 +972,7 @@ function verProduto(pid) {
 }
 
 function abrirSacola() {
-  const ls = linhas(), lojas = S.cat.L.filter((l) => l.ok);
+  const ls = linhas(), lojas = S.cat.L.filter((l) => l.ok && ls.every((x) => lojaTem(x, l.id)));
   if (!lojas.some((l) => l.id === S.loja)) S.loja = lojas.length === 1 ? lojas[0].id : '';
   const lj = lojas.find((l) => l.id === S.loja);
   if (lj && S.como === 'entrega' && !lj.entrega) S.como = 'retirada';
@@ -971,7 +985,7 @@ function abrirSacola() {
       <div class="qty"><button type="button" data-q="${esc(l.k)}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${esc(l.k)}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('')}</div>
     <div class="sum"><span>Total</span><b>${brl(tot)}</b></div>
     <form class="form" id="pedido" novalidate>
-      <label class="fld">Loja<select class="inp" id="f-loja"><option value="">${lojas.length ? 'Escolha a loja' : 'Nenhuma loja recebendo pedidos ainda'}</option>${lojas.map((l) => `<option value="${l.id}" ${l.id === S.loja ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
+      <label class="fld">Loja<select class="inp" id="f-loja"><option value="">${lojas.length ? 'Escolha a loja' : 'Nenhuma loja tem todos estes itens on-line agora'}</option>${lojas.map((l) => `<option value="${l.id}" ${l.id === S.loja ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
       ${lj && (lj.retira || lj.entrega) ? `<div class="seg" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}Receber em casa</button>` : ''}</div>` : ''}
       ${lj && S.como === 'retirada' && lj.endereco ? `<p class="note">${esc(lj.endereco)}</p>` : ''}
       ${S.como === 'entrega' ? `<label class="fld">Endereço de entrega<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, bairro e ponto de referência">${esc(dados.end || '')}</textarea></label>${lj && lj.notaEntrega ? `<p class="note">${esc(lj.notaEntrega)}</p>` : ''}` : ''}
@@ -1026,14 +1040,14 @@ async function enviarPedido() {
 // ---------- Vídeos em tela cheia (toque à direita = próximo, à esquerda = volta) ----------
 const R = { i: 0, som: false, raf: 0 };
 function abrirVideo(i) {
-  const vids = S.c.videos; if (!vids.length) return;
+  const vids = todosVideos(); if (!vids.length) return; R.lista = vids;
   R.i = Math.max(0, Math.min(vids.length - 1, i));
   const el = document.getElementById('reel');
   el.classList.add('on'); document.body.style.overflow = 'hidden';
   mostrarVideo();
 }
 function mostrarVideo() {
-  const vids = S.c.videos, v = vids[R.i], p = prodPorId().get(v.produto), el = document.getElementById('reel');
+  const vids = R.lista || todosVideos(), v = vids[R.i], p = prodPorId().get(v.produto), el = document.getElementById('reel');
   const fav = p && S.favs.includes(p.id), viu = guarda.get('bm-dica-video', false);
   el.innerHTML = `<video src="${esc(v.url)}" ${v.capa ? `poster="${esc(v.capa)}"` : ''} playsinline autoplay ${R.som ? '' : 'muted'}></video><div class="shade"></div>
     <div class="bars">${vids.map((_, k) => `<i><b style="width:${k < R.i ? 100 : 0}%"></b></i>`).join('')}</div>
@@ -1064,7 +1078,7 @@ function mostrarVideo() {
   const fb = document.getElementById('r-fav'); if (fb) fb.addEventListener('click', () => { favoritar(p.id); fb.firstChild.setAttribute('aria-pressed', String(S.favs.includes(p.id))); });
   const ad = document.getElementById('r-add'); if (ad) ad.addEventListener('click', () => { if (varsDe(p.id).length) { fecharVideo(); verProduto(p.id); } else { mexer(p.id, 1); ad.innerHTML = `${IC.check}Na sacola (${S.sacola[p.id]})`; } });
 }
-function proximo(d) { const n = R.i + d; if (n < 0) { R.i = 0; return mostrarVideo(); } if (n >= S.c.videos.length) return fecharVideo(); R.i = n; mostrarVideo(); }
+function proximo(d) { const n = R.i + d; if (n < 0) { R.i = 0; return mostrarVideo(); } if (n >= (R.lista || []).length) return fecharVideo(); R.i = n; mostrarVideo(); }
 function fecharVideo() { const el = document.getElementById('reel'); if (!el || !el.classList.contains('on')) return; cancelAnimationFrame(R.raf); el.classList.remove('on'); el.innerHTML = ''; document.body.style.overflow = ''; desenhar(); }
 
 // ---------- Conteúdo publicado pelo Bella Anjo (com reserva no site) e catálogo ----------
@@ -1083,13 +1097,14 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
   .then((j) => { if (!mostrou || JSON.stringify(j) !== JSON.stringify(guarda.get(GUARDA, null))) render(j); mostrou = true; guarda.set(GUARDA, j); })
   .catch(() => { if (!mostrou) document.getElementById('site').innerHTML = '<div class="load">Não conseguimos carregar agora. Confira a internet e tente de novo.</div>'; })
   .then(() => Promise.all([
-    qcGet('qc_products?select=id,name,brand,description,category_id,price,promo_price,promo_active,promo_from,promo_until,image_path,in_stock,highlight,highlight_sort&active=eq.true&order=name&limit=2000'),
+    qcGet('qc_products?select=id,name,brand,description,category_id,price,promo_price,promo_active,promo_from,promo_until,image_path,in_stock,highlight,highlight_sort,video_path,video_poster,video_title&active=eq.true&order=name&limit=2000'),
     qcGet('qc_product_variants?select=id,product_id,name,color_hex,image_path,in_stock&active=eq.true&order=sort,name&limit=5000'),
     qcGet('qc_categories?select=id,name&active=eq.true&order=sort,name'),
     qcGet('qc_stores?select=id,name,whatsapp,address,pickup,delivery,delivery_note&active=eq.true&order=sort'),
-    qcGet('qc_storefront?select=settings&id=eq.1').catch(() => [])
+    qcGet('qc_storefront?select=settings&id=eq.1').catch(() => []),
+    qcGet('qc_stock?select=product_id,variant_id,store_id,available&limit=20000').catch(() => [])
   ]))
-  .then(([p, v, c, l, sf]) => { S.cat = limparCatalogo(p, v, c, l); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
+  .then(([p, v, c, l, sf, es]) => { S.cat = limparCatalogo(p, v, c, l, es); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
   .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); voltaDoEmail().catch(() => {}); });
 </script>

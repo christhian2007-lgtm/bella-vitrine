@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kOd1oH5ed5Y5FfQWvbWAWh88asnpVqsm5b3aM6KFo0Q='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qRoC/B/8VdRwz06vhktrC4iNOW2yYrR+kpt/aAKMAtg='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -802,7 +802,7 @@ function formConta(tipo) {
     const bt = document.getElementById('c-enviar'); bt.disabled = true; bt.textContent = 'Aguarde…';
     try {
       if (tipo === 'criar') {
-        const r = await authFetch('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password: senha, data: { name: g('c-nome'), phone: g('c-tel').replace(/\D/g, '') } }) });
+        const r = await authFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent('https://bellamix10.com.br/'), { method: 'POST', body: JSON.stringify({ email, password: senha, data: { name: g('c-nome'), phone: g('c-tel').replace(/\D/g, '') } }) });
         const j = await r.json().catch(() => null);
         if (!r.ok) throw new Error(msgAuth(j));
         if (j && j.access_token) { guardarSessao(j); await salvarPerfil(g('c-nome'), g('c-tel'), ''); A.ok = 'Conta criada!'; }
@@ -825,6 +825,29 @@ async function sair() {
   guardarSessao(null); A.perfil = null; A.ok = ''; A.erro = '';
   if (tk) authFetch('/auth/v1/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + tk } }).catch(() => {});
   desenhar();
+}
+
+
+// Volta do link de confirmação do e-mail (#access_token=... ou #error=...): entra direto na conta ou explica o erro.
+async function voltaDoEmail() {
+  const h = location.hash.replace(/^#/, ''); if (!/(access_token|error_description)=/.test(h)) return;
+  const p = new URLSearchParams(h);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem histórico */ }
+  S.aba = 'perfil';
+  if (p.get('error_description')) {
+    A.erro = /expired|invalid/i.test(p.get('error_description')) ? 'O link de confirmação expirou ou já foi usado. Toque em Entrar; se pedir, crie a conta de novo.' : 'Não foi possível confirmar o e-mail. Toque em Entrar e tente de novo.';
+    return desenhar();
+  }
+  const at = p.get('access_token'), rt = p.get('refresh_token');
+  if (!at || !rt) return;
+  const r = await authFetch('/auth/v1/user', { headers: { Authorization: 'Bearer ' + at } });
+  const u = r.ok ? await r.json().catch(() => null) : null;
+  if (!u || !u.id) { A.erro = 'Não foi possível confirmar o e-mail. Toque em Entrar.'; return desenhar(); }
+  guardarSessao({ access_token: at, refresh_token: rt, expires_in: Number(p.get('expires_in')) || 3600, user: u });
+  await carregarPerfil();
+  const meta = u.user_metadata || {};
+  if (A.perfil && !A.perfil.nome && texto(meta.name, 120).length >= 2) { try { await salvarPerfil(texto(meta.name, 120), texto(meta.phone, 20), ''); } catch (e) { /* segue */ } }
+  A.ok = 'E-mail confirmado! Sua conta está pronta.'; desenhar();
 }
 
 // ---------- Cliques ----------
@@ -1068,7 +1091,7 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
   ]))
   .then(([p, v, c, l, sf]) => { S.cat = limparCatalogo(p, v, c, l); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
-  .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); });
+  .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); voltaDoEmail().catch(() => {}); });
 </script>
 </body>
 </html>

@@ -31,3 +31,10 @@
    botão de som, botões laterais (curtir, compartilhar, WhatsApp) e cartão do produto com "Adicionar à sacola".
    A dona vai mandar a ideia dos vídeos. Precisa decidir onde guardar os vídeos (Storage grátis do Supabase do Quero Comprar)
    e criar no Quero Comprar o cadastro de vídeo ligado ao produto (debater antes; migration só aditiva).
+
+## Feito (06/12, manhã)
+- index.html refeito no padrão Bella Anjo + estrutura da Orla: barra de cima com marca e busca, filtros (Tudo, Promoção, categorias, Favoritos),
+  abas embaixo em vidro (Início, Buscar, Favoritos, Sacola, Perfil), produtos sempre 2 por linha, folha do produto com cores (igual ao Quero Comprar),
+  sacola com retirada/entrega, Perfil com capa, números e lojas, vídeos estilo Stories (lidos de `videos` no config: url, capa, produto, titulo).
+- Vidro dos botões no estilo enviado pela dona (linear-gradient #ffffff2e→#ffffff0d, borda #ffffff40, sombra interna + 0 8px 24px #00000040, blur 18px).
+- Página de teste privada (dados de exemplo, pedido não gravado): https://claude.ai/artifact/TB5mX4JCWsAh5m1iViuThV

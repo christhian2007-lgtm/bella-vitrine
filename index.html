@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GZoK0GnQgJPKIIhHZJAaGO9E2idzOn7076zRfklrTQw='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ud1c5ghQEESp8eeWL2cSRdhUVLLLFJXZHFAKG2StKWk='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -332,6 +332,20 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 #f-perfil{margin-top:12px}
 .okmsg{padding:10px 14px;border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok);font-size:14px;font-weight:600}
 
+
+/* Privacidade */
+.priv{position:fixed;z-index:45;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + var(--tab-h) + 20px);padding:0 12px;display:flex;justify-content:center;animation:sobe .3s ease}
+.priv-pn{width:100%;max-width:520px;background:var(--card);border-radius:24px;padding:18px;display:grid;gap:8px;box-shadow:0 0 0 1px var(--bd),0 18px 40px -14px rgba(38,25,31,.45)}
+.priv h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.priv p{font-size:14.5px;line-height:1.5}
+.priv .mu{color:var(--mu);font-size:13px}
+.priv-bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px}
+.priv-bt .btn{min-height:46px;font-size:14px;white-space:normal;text-align:center;line-height:1.2}
+.pol{display:grid;gap:10px}
+.pol h3{font-size:15px;font-weight:800;color:var(--berry);margin-top:4px}
+.pol p{font-size:14.5px;line-height:1.55}
+.ok a{color:var(--pk-text);font-weight:600}
+
 /* Movimento */
 .load{min-height:60vh;display:grid;place-items:center;color:var(--berry);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -370,6 +384,7 @@ const IC = {
   sound: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   mute: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
   info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+  shield: svg('<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
   hand: svg('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/>')
 };
 
@@ -651,6 +666,7 @@ function render(raw) {
 
       ${c.clube.titulo ? `<div class="sec"><div class="box club"><span class="kick">Em breve</span><b>${esc(c.clube.titulo)}</b>${c.clube.texto ? `<p>${esc(c.clube.texto)}</p>` : ''}</div></div>` : ''}
       <div class="sec"><button class="btn btn-s" id="share">${IC.share}<span>Compartilhar a vitrine</span></button></div>
+      <div class="sec"><button class="btn btn-s" data-privacidade>${IC.shield}<span>Privacidade e seus dados</span></button></div>
       <p class="foot">© ${new Date().getFullYear()} ${esc(c.nome)} · Preços e disponibilidade confirmados no atendimento.</p>
     </section>
 
@@ -814,9 +830,10 @@ async function sair() {
 
 // ---------- Cliques ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-aba],[data-sacola],[data-add],[data-ver],[data-fav],.chip,[data-video],[data-fechar],[data-conta],#share');
+  const t = e.target.closest('[data-privacidade],[data-aba],[data-sacola],[data-add],[data-ver],[data-fav],.chip,[data-video],[data-fechar],[data-conta],#share');
   if (!t || !S.c) return;
-  if (t.closest('#folha-pn') && !t.hasAttribute('data-fechar') && !t.hasAttribute('data-aba')) return;
+  if (t.closest('#folha-pn') && !t.hasAttribute('data-fechar') && !t.hasAttribute('data-aba') && !t.hasAttribute('data-privacidade')) return;
+  if (t.hasAttribute('data-privacidade')) { e.preventDefault(); fecharAviso(); return politica(); }
   if (t.hasAttribute('data-fechar')) { fecharFolha(); if (!t.hasAttribute('data-aba')) return; }
   if (t.dataset.conta) { if (t.dataset.conta === 'sair') return sair(); A.erro = ''; A.ok = ''; return formConta(t.dataset.conta); }
   if (t.dataset.aba) { e.preventDefault(); S.aba = t.dataset.aba; if (S.aba !== 'buscar') S.busca = ''; if (S.aba === 'perfil' && A.s && !A.perfil) carregarPerfil().then(desenhar, desenhar); desenhar(); window.scrollTo({ top: 0 }); if (S.aba === 'buscar') setTimeout(() => { const b = document.getElementById('busca'); if (b) { b.value = S.busca; b.focus(); } }, 50); return; }
@@ -829,6 +846,52 @@ document.addEventListener('click', (e) => {
   if (t.id === 'share') compartilhar(t);
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharVideo(); fecharFolha(); } });
+
+
+// ---------- Privacidade (LGPD): aviso na primeira visita e política ----------
+// A vitrine não usa cookies nem rastreadores de propaganda. Só guarda no próprio aparelho o que a cliente usa
+// (sacola, favoritos, dados do pedido e o login). Se um dia entrar medição (Analytics/Pixel), ela só pode
+// carregar com o "sim" da cliente, lido de bm-privacidade.medir / bm-privacidade.marketing.
+const PRIV = 'bm-privacidade';
+function avisoPrivacidade() {
+  if (guarda.get(PRIV, null) || document.getElementById('aviso-priv')) return;
+  const el = document.createElement('div');
+  el.id = 'aviso-priv'; el.className = 'priv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'priv-t');
+  el.innerHTML = `<div class="priv-pn"><h2 id="priv-t">Seus dados, com clareza</h2>
+    <p>A Bella Vitrine não usa cookies de propaganda nem rastreadores. Guardamos neste aparelho só o que você usa: sacola, favoritos e, se você quiser, seu login.</p>
+    <p class="mu">Nome, telefone e endereço só são usados para atender o seu pedido. Nunca vendemos seus dados.</p>
+    <div class="priv-bt"><button class="btn btn-s" data-privacidade>Ver como cuidamos</button><button class="btn btn-p" id="priv-ok">Entendi</button></div></div>`;
+  document.body.appendChild(el);
+  document.getElementById('priv-ok').addEventListener('click', () => { guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); fecharAviso(); });
+}
+function fecharAviso() { const el = document.getElementById('aviso-priv'); if (el) { el.remove(); if (!guarda.get(PRIV, null)) guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); } }
+function politica() {
+  const wa = `https://wa.me/${S.c.atendimento}?text=${encodeURIComponent('Olá, Bella Mix! Quero falar sobre os meus dados (LGPD).')}`;
+  abrirFolha(`${cab('Privacidade')}
+    <div class="pol">
+      <p><b>Quem cuida dos seus dados:</b> ${esc(S.c.nome)}, lojas na Zona Oeste do Rio.</p>
+      <h3>O que coletamos</h3>
+      <p>Só o necessário: nome e WhatsApp para atender o pedido; endereço apenas se você escolher entrega; e-mail e senha se você criar uma conta (a senha fica protegida e ninguém da loja consegue ver).</p>
+      <h3>Para que usamos</h3>
+      <p>Confirmar e entregar pedidos, falar com você sobre eles e, com sua conta, facilitar as próximas compras. Clientes com conta também entram no cadastro das nossas lojas, para que o atendimento seja o mesmo no site e na loja.</p>
+      <h3>O que não fazemos</h3>
+      <p>Não vendemos nem emprestamos seus dados. Esta vitrine não usa cookies de propaganda, Pixel ou rastreadores.</p>
+      <h3>No seu aparelho</h3>
+      <p>Guardamos neste navegador a sacola, os favoritos, os dados do último pedido e o login. Você pode apagar tudo abaixo.</p>
+      <h3>Segurança</h3>
+      <p>Os dados ficam em servidores protegidos, com acesso só da equipe autorizada. Cada cliente vê apenas o próprio cadastro.</p>
+      <h3>Seus direitos</h3>
+      <p>Você pode pedir para ver, corrigir ou apagar seus dados, ou retirar a autorização, a qualquer momento.</p>
+      <a class="btn btn-p" href="${wa}" ${ext}>${IC.wa}Falar sobre meus dados</a>
+      <button class="btn btn-s" type="button" id="pol-limpar">Apagar dados deste aparelho</button>
+    </div>`);
+  document.getElementById('pol-limpar').addEventListener('click', (e) => {
+    try { ['bm-sacola', 'bm-favs', 'bm-dados', 'bm-loja', SESS, 'bm-dica-video'].forEach((k) => localStorage.removeItem(k)); } catch (er) { /* modo privado */ }
+    S.sacola = {}; S.favs = []; A.s = null; A.perfil = null;
+    e.target.textContent = 'Pronto, dados apagados deste aparelho';
+    e.target.disabled = true;
+  });
+}
 
 function compartilhar(btn) {
   const d = { title: S.c.nome, text: S.c.slogan + ' Qualquer produto por R$ 10,00.', url: 'https://bellamix10.com.br/' };
@@ -893,7 +956,7 @@ function abrirSacola() {
       <label class="fld">Seu nome<input class="inp" id="f-nome" maxlength="120" autocomplete="name" value="${esc(dados.nome || '')}"></label>
       <label class="fld">Seu WhatsApp (com DDD)<input class="inp" id="f-tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="21 98888-7777" value="${esc(dados.tel || '')}"></label>
       <label class="fld">Observação (opcional)<input class="inp" id="f-obs" maxlength="500" placeholder="Ex.: horário para retirar"></label>
-      <label class="ok"><input type="checkbox" id="f-ok"><span>Autorizo o uso do meu nome e WhatsApp para atender este pedido, e do endereço só se eu escolher entrega. Os dados não são vendidos nem usados para propaganda.</span></label>
+      <label class="ok"><input type="checkbox" id="f-ok"><span>Autorizo o uso do meu nome e WhatsApp para atender este pedido, e do endereço só se eu escolher entrega. Os dados não são vendidos nem usados para propaganda. <a href="#" data-privacidade>Saiba mais</a></span></label>
       <div id="f-err"></div>
       <button class="btn btn-p" id="f-enviar">${IC.wa}<span>Finalizar pelo WhatsApp</span></button>
       <p class="note">O Bella Atendimento confirma o pedido e o pagamento com você.</p>
@@ -1006,7 +1069,7 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
   ]))
   .then(([p, v, c, l, sf]) => { S.cat = limparCatalogo(p, v, c, l); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
-  .then(() => { S.carregou = true; desenhar(); });
+  .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); });
 </script>
 </body>
 </html>

@@ -38,3 +38,14 @@
   sacola com retirada/entrega, Perfil com capa, números e lojas, vídeos estilo Stories (lidos de `videos` no config: url, capa, produto, titulo).
 - Vidro dos botões no estilo enviado pela dona (linear-gradient #ffffff2e→#ffffff0d, borda #ffffff40, sombra interna + 0 8px 24px #00000040, blur 18px).
 - Página de teste privada (dados de exemplo, pedido não gravado): https://claude.ai/artifact/TB5mX4JCWsAh5m1iViuThV
+
+## Feito (06/12, 09h)
+- "Favoritos" virou "Sobre nós" (filtro do topo e aba de baixo): página institucional com o texto da Bella Mix, Nossa história (vídeo mp4 toca na página; link do Instagram/YouTube abre fora), lojas, Instagram, WhatsApp e Clube.
+- Perfil = área da cliente: Entrar / Criar conta; "Meu perfil" com nome, e-mail e telefone; "Meus favoritos" ficou dentro do Perfil.
+  Usa o login (Supabase Auth) do Quero Comprar via fetch. Tabela `qc_customers` com RLS (cada cliente só o próprio cadastro):
+  migration `quero-comprar/supabase/migrations/20261206_clientes_vitrine.sql` no ramo `vitrine-clientes` do Bella Anjo — AINDA NÃO APLICADA (aguarda ok).
+  Também falta conferir no painel do Supabase se o cadastro por e-mail está liberado e com confirmação de e-mail.
+- Vídeos promocionais e destaques de preço (banner R$ 10,00, faixa de vantagens e "Ofertas da semana") só aparecem nas páginas ligadas no painel:
+  `qc_storefront.settings.pages` ('tudo' ou id da categoria → {videos, prices}). Sem registro: Tudo ligado, categorias desligadas.
+  Painel do Quero Comprar → Vitrine → seção "3b Páginas do catálogo" (ramo `vitrine-clientes`, não publicado).
+  Fora dessas páginas o cartão mostra o preço normal, sem selo de oferta.

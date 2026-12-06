@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WkL8VzZDLkGJBN/mEk/cq2P5hTJcz7NzdJ3UjVfgHGY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GZoK0GnQgJPKIIhHZJAaGO9E2idzOn7076zRfklrTQw='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -205,7 +205,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .tabs .wrap{display:flex;justify-content:center}
 .tabbar{pointer-events:auto;width:100%;max-width:520px;height:var(--tab-h);padding:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-radius:999px;
   background:linear-gradient(135deg,rgba(201,58,120,.94),rgba(143,31,85,.94));border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
-.tab{position:relative;display:grid;place-items:center;align-content:center;gap:2px;border-radius:999px;color:rgba(255,255,255,.86);font-size:11px;font-weight:600;border:1px solid transparent}
+.tab{position:relative;display:grid;place-items:center;align-content:center;gap:2px;border-radius:999px;color:rgba(255,255,255,.86);font-size:11px;white-space:nowrap;font-weight:600;border:1px solid transparent}
 .tab .i{width:21px;height:21px}
 .tab[aria-current="page"]{color:#fff;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040}
 .tab .badge{top:2px;right:calc(50% - 22px);background:#fff;color:var(--berry);box-shadow:none}
@@ -300,6 +300,38 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 .reel .hint p{font-size:14px;opacity:.9;max-width:260px}
 .reel .hint .i{width:40px;height:40px;margin:0 auto}
 
+
+/* Sobre nós */
+.about{margin-top:16px;padding:24px 20px;border-radius:24px;background:linear-gradient(180deg,#FFF6FA,#FDE7F0);box-shadow:0 0 0 1px var(--bd);display:grid;gap:12px}
+.about .mk{width:56px;height:56px;border-radius:16px;background:var(--grad);display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff59,0 6px 14px -6px rgba(143,31,85,.6)}
+.about .mk img{width:70%}
+.about h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--berry)}
+.about p{font-size:17px;line-height:1.6;color:var(--tx)}
+.about .slogan{font-size:19px;font-weight:800;color:var(--berry)}
+.hist{position:relative;display:block;border-radius:var(--r-card);overflow:hidden;background:var(--grad);box-shadow:var(--sh-card)}
+.hist video{width:100%;max-height:70dvh;background:#000}
+.hist.link{aspect-ratio:16/10}
+.hist.link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hist.link img.bf{inset:auto;right:-20px;top:-10px;width:160px;height:auto;opacity:.9}
+.hist .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:60px;height:60px;display:grid;place-items:center;color:#fff}
+.hist .play .i{width:24px;height:24px}
+.hist .cap{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);display:grid;color:var(--tx)}
+.hist .cap b{font-size:15px}.hist .cap small{font-size:12.5px;color:var(--mu)}
+.stack{display:grid;gap:10px}
+.linkrow{display:flex;align-items:center;gap:12px;padding:14px}
+.linkrow .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--pk-soft);color:var(--pk);display:grid;place-items:center}
+.linkrow > span:nth-child(2){flex:1;min-width:0;display:grid}
+.linkrow b{font-size:15px;overflow-wrap:anywhere}.linkrow small{font-size:12.5px;color:var(--mu)}
+.linkrow > .i{color:var(--mu);width:18px;height:18px}
+/* Área da cliente */
+.acc{margin-top:16px;padding:22px 18px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--bd),var(--sh-card);display:grid;justify-items:center;text-align:center;gap:8px}
+.acc .avatar{width:76px;height:76px;box-shadow:0 0 0 4px var(--pk-soft)}
+.acc h2{font-size:22px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.acc p{color:var(--mu);font-size:14.5px;overflow-wrap:anywhere}
+.acc .two{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+#f-perfil{margin-top:12px}
+.okmsg{padding:10px 14px;border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok);font-size:14px;font-weight:600}
+
 /* Movimento */
 .load{min-height:60vh;display:grid;place-items:center;color:var(--berry);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -337,6 +369,7 @@ const IC = {
   tagI: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),
   sound: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   mute: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+  info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
   hand: svg('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/>')
 };
 
@@ -357,6 +390,7 @@ const insta = (v) => { const s = texto(v, 30).replace(/^@/, '').toLowerCase(); r
 const lista = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
 const uuid = (v) => (typeof v === 'string' && /^[0-9a-f-]{36}$/i.test(v) ? v : '');
 const cor = (v) => (typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v) ? v : '#E9C3CE');
+const telFmt = (v) => { const d = String(v || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d; };
 const brl = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const guarda = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* modo privado */ } } };
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -374,6 +408,9 @@ function limpar(c) {
     grande: texto(d.grande, 40) || 'Qualquer produto',
     texto: texto((c.inicio || {}).texto, 220),
     clube: { titulo: texto(cl.titulo, 40), texto: texto(cl.texto, 140) },
+    historia: (() => { const h = c.historia || {}; const u = texto(h.videoUrl, 300); let link = '';
+      try { const x = new URL(u); if (x.protocol === 'https:' && ['www.instagram.com', 'instagram.com', 'www.youtube.com', 'youtube.com', 'youtu.be', 'm.youtube.com'].includes(x.hostname)) link = x.origin + x.pathname + (x.hostname.includes('youtu') ? x.search.replace(/[^?&=\w-]/g, '') : ''); } catch (e) { /* sem link */ }
+      return { chamada: texto(h.chamada, 40), titulo: texto(h.titulo, 40), mp4: /\.(mp4|webm)$/i.test(u) ? midia(u) : '', link, capa: midia(h.capa) }; })(),
     videos: lista(c.videos, 20).map((v) => ({ url: midia(v && v.url), capa: midia(v && v.capa), produto: uuid(v && v.produto), titulo: texto(v && v.titulo, 60) })).filter((v) => v.url),
     lojas: lista(c.lojas, 10).map((l) => ({
       nome: texto(l.nome, 40), regiao: texto(l.regiao, 40), endereco: texto(l.endereco, 160), mapa: texto(l.mapa || l.endereco, 160),
@@ -428,12 +465,15 @@ const ERR = {
 
 // ---------- Estado ----------
 const S = { c: null, cat: { P: [], V: [], C: [], L: [] }, carregou: false, aba: 'inicio', filtro: '', busca: '',
-  sacola: guarda.get('bm-sacola', {}), favs: guarda.get('bm-favs', []), loja: guarda.get('bm-loja', ''), como: 'retirada' };
+  paginas: {}, sacola: guarda.get('bm-sacola', {}), favs: guarda.get('bm-favs', []), loja: guarda.get('bm-loja', ''), como: 'retirada' };
 if (typeof S.sacola !== 'object' || Array.isArray(S.sacola)) S.sacola = {};
 if (!Array.isArray(S.favs)) S.favs = [];
 const prodPorId = () => new Map(S.cat.P.map((p) => [p.id, p]));
 const varsDe = (pid) => S.cat.V.filter((v) => v.pid === pid);
 const preco = (p) => (p.promo != null ? p.promo : p.preco);
+// Fora das páginas com destaque de preço o cartão mostra o preço normal, sem selo de oferta
+const mostraOferta = () => S.filtro === 'promocao' || opcoes().prices || S.aba !== 'inicio';
+const precoCartao = (p) => (mostraOferta() ? preco(p) : p.preco);
 const naSacola = (pid) => Object.entries(S.sacola).filter(([k]) => k.split('|')[0] === pid).reduce((n, [, q]) => n + q, 0);
 function linhas() {
   const m = prodPorId(), vm = new Map(S.cat.V.map((v) => [v.id, v]));
@@ -447,7 +487,8 @@ function favoritar(pid) { S.favs = S.favs.includes(pid) ? S.favs.filter((x) => x
 const ph = (src, alt) => src ? `<img class="f" src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy" decoding="async">` : `<img class="bfm" src="${esc(S.c.borboleta)}" alt="">`;
 function cartao(p) {
   const vs = varsDe(p.id), q = naSacola(p.id), fav = S.favs.includes(p.id);
-  const tag = !p.tem ? '<span class="tag out">Esgotado</span>' : p.promo != null ? '<span class="tag sale">Oferta</span>' : p.destaque === 'lancamento' ? '<span class="tag">Novo</span>' : '';
+  const of = mostraOferta() && p.promo != null;
+  const tag = !p.tem ? '<span class="tag out">Esgotado</span>' : of ? '<span class="tag sale">Oferta</span>' : p.destaque === 'lancamento' ? '<span class="tag">Novo</span>' : '';
   const acao = vs.length ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : q ? `${IC.check}${q} na sacola` : `${IC.plus}Adicionar`;
   return `<article class="card${p.tem ? '' : ' out'}">
     <button class="open" data-ver="${p.id}" aria-label="Ver ${esc(p.nome)}"></button>
@@ -455,7 +496,7 @@ function cartao(p) {
     <button class="fav vidro" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? 'Tirar dos' : 'Guardar nos'} favoritos">${IC.heart}</button>
     <div class="tx">${p.marca ? `<span class="br">${esc(p.marca)}</span>` : ''}<h3>${esc(p.nome)}</h3>
       ${vs.length ? `<span class="dots">${vs.slice(0, 5).map((v) => `<i style="background:${v.cor}"></i>`).join('')}${vs.length > 5 ? `<small>+${vs.length - 5}</small>` : ''}</span>` : ''}
-      <span class="price"><b>${brl(preco(p))}</b>${p.promo != null ? `<s>${brl(p.preco)}</s>` : ''}</span>
+      <span class="price"><b>${brl(precoCartao(p))}</b>${of ? `<s>${brl(p.preco)}</s>` : ''}</span>
       <button class="add${q && !vs.length ? ' on' : ''}" data-add="${p.id}">${acao}</button>
     </div></article>`;
 }
@@ -463,35 +504,47 @@ const vazio = (t, s, btn) => `<div class="empty"><span class="mk"><img src="${es
 const esqueleto = () => '<div class="skel"></div>'.repeat(4);
 function filtrados() {
   const n = S.busca.trim().toLocaleLowerCase('pt-BR');
-  return S.cat.P.filter((p) => (S.filtro === 'favoritos' ? S.favs.includes(p.id) : !S.filtro || (S.filtro === 'promocao' ? p.promo != null : p.cat === S.filtro))
+  return S.cat.P.filter((p) => (!S.filtro || (S.filtro === 'promocao' ? p.promo != null : p.cat === S.filtro))
     && (!n || `${p.nome} ${p.marca}`.toLocaleLowerCase('pt-BR').includes(n)))
     .sort((a, b) => Number(b.tem) - Number(a.tem) || (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0) || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 function grade(lista0, vazioHtml) { return S.carregou ? (lista0.length ? lista0.map(cartao).join('') : vazioHtml) : esqueleto(); }
 
-const TITULOS = { inicio: 'Vitrine', buscar: 'Buscar', favoritos: 'Favoritos', perfil: 'Nossas lojas' };
+// ---------- Opções por página (painel do Quero Comprar): só "Tudo" liga vídeos e destaques de preço por padrão ----------
+const paginaAtual = () => (S.filtro === '' ? 'tudo' : S.filtro);
+const opcoes = () => { const o = S.paginas[paginaAtual()]; return o ? o : paginaAtual() === 'tudo' ? { videos: true, prices: true } : { videos: false, prices: false }; };
+function limparPaginas(settings) {
+  const out = {}; const pg = settings && typeof settings === 'object' ? settings.pages : null;
+  if (pg && typeof pg === 'object' && !Array.isArray(pg)) Object.entries(pg).slice(0, 80).forEach(([k, v]) => { if (k === 'tudo' || uuid(k)) out[k] = { videos: !!(v && v.videos === true), prices: !!(v && v.prices === true) }; });
+  return out;
+}
+
+const TITULOS = { inicio: 'Vitrine', buscar: 'Buscar', sobre: 'Sobre nós', perfil: 'Minha conta' };
 function desenhar() {
   const c = S.c; if (!c) return;
   document.getElementById('sec-nome').textContent = TITULOS[S.aba];
   document.querySelectorAll('.tab').forEach((t) => { if (t.dataset.aba === S.aba) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
-  // filtros
   const ch = document.getElementById('chips');
   const temPromo = S.cat.P.some((p) => p.promo != null);
-  ch.hidden = S.aba === 'perfil';
-  ch.innerHTML = `<button class="chip" data-f="">Tudo</button>${temPromo ? `<button class="chip" data-f="promocao">${IC.tagI}Promoção</button>` : ''}${S.cat.C.map((x) => `<button class="chip" data-f="${x.id}">${esc(x.nome)}</button>`).join('')}<button class="chip" data-f="favoritos">${IC.heart}Favoritos</button>`;
-  ch.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.f || '') === S.filtro)));
+  ch.hidden = S.aba === 'perfil' || S.aba === 'sobre';
+  ch.innerHTML = `<button class="chip" data-f="">Tudo</button>${temPromo ? `<button class="chip" data-f="promocao">${IC.tagI}Promoção</button>` : ''}${S.cat.C.map((x) => `<button class="chip" data-f="${x.id}">${esc(x.nome)}</button>`).join('')}<button class="chip" data-aba="sobre">${IC.info}Sobre nós</button>`;
+  ch.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.aba ? S.aba === 'sobre' : (b.dataset.f || '') === S.filtro && S.aba !== 'sobre')));
   document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'v-' + S.aba; });
-  const nomeFiltro = S.filtro === 'promocao' ? 'Promoção' : S.filtro === 'favoritos' ? 'Favoritos' : (S.cat.C.find((x) => x.id === S.filtro) || {}).nome || 'Todos os produtos';
+  const nomeFiltro = S.filtro === 'promocao' ? 'Promoção' : (S.cat.C.find((x) => x.id === S.filtro) || {}).nome || 'Todos os produtos';
 
   if (S.aba === 'inicio') {
-    const vids = c.videos;
+    const op = opcoes(), m = prodPorId();
+    document.getElementById('destaque-preco').hidden = !op.prices;
+    const ofertas = S.cat.P.filter((p) => p.tem && p.promo != null);
+    const so = document.getElementById('sec-ofertas'); so.hidden = !op.prices || !ofertas.length;
+    document.getElementById('g-ofertas').innerHTML = ofertas.slice(0, 10).map(cartao).join('');
+    const vids = op.videos ? c.videos : [];
     document.getElementById('sec-videos').hidden = !vids.length;
-    const m = prodPorId();
     document.getElementById('vrail').innerHTML = vids.map((v, i) => { const p = m.get(v.produto);
       return `<button class="vcard" data-video="${i}" aria-label="Ver vídeo${p ? ' de ' + esc(p.nome) : ''}">
         ${v.capa ? `<img class="cv" src="${esc(v.capa)}" alt="">` : `<video src="${esc(v.url)}#t=0.1" muted playsinline preload="metadata"></video>`}
         <span class="play vidro">${IC.play}</span>
-        ${p ? `<span class="vtag"><span class="th">${ph(p.foto, '')}</span><span><b>${esc(p.nome)}</b><em>${brl(preco(p))}</em></span></span>` : ''}
+        ${p ? `<span class="vtag"><span class="th">${ph(p.foto, '')}</span><span><b>${esc(p.nome)}</b><em>${brl(precoCartao(p))}</em></span></span>` : ''}
       </button>`; }).join('');
     const f = filtrados();
     document.getElementById('t-todos').textContent = nomeFiltro;
@@ -503,14 +556,7 @@ function desenhar() {
     document.getElementById('n-busca').textContent = S.carregou ? `${f.length} ${f.length === 1 ? 'produto' : 'produtos'}` : '';
     document.getElementById('g-busca').innerHTML = grade(f, vazio('Nenhum produto encontrado', 'Tente outro nome ou marca.'));
   }
-  if (S.aba === 'favoritos') {
-    const f = S.cat.P.filter((p) => S.favs.includes(p.id));
-    document.getElementById('g-favs').innerHTML = grade(f, vazio('Nenhum favorito ainda', 'Toque no coração dos produtos para guardar aqui.', '<button class="btn btn-p" style="width:auto" data-aba="inicio">Ver produtos</button>'));
-  }
-  if (S.aba === 'perfil') {
-    document.getElementById('st-prod').textContent = S.cat.P.filter((p) => p.tem).length || '—';
-    document.getElementById('st-favs').textContent = S.favs.length;
-  }
+  if (S.aba === 'perfil') desenharConta();
   contarSacola();
 }
 function contarSacola() {
@@ -523,6 +569,7 @@ function render(raw) {
   const igUrl = (u) => `https://www.instagram.com/${encodeURIComponent(u)}/`;
   const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const waOf = (n) => `https://wa.me/${n}?text=${encodeURIComponent(c.msg)}`;
+  const h = c.historia;
   document.getElementById('site').innerHTML = `
   <header class="top"><div class="wrap">
     <div class="bar">
@@ -537,16 +584,22 @@ function render(raw) {
 
   <main class="wrap">
     <section class="view" id="v-inicio">
-      <div class="hero">
-        <img class="bf" src="${esc(c.borboleta)}" alt="">
-        <span class="k">${esc(c.slogan)}</span>
-        <h1>${esc(c.grande)}<span>R$ 10,00</span></h1>
-        <div class="row"><a class="gbtn vidro" href="#todos">${IC.bag}Ver produtos</a><button class="gbtn vidro" data-aba="perfil">${IC.pin}Lojas</button></div>
+      <div id="destaque-preco">
+        <div class="hero">
+          <img class="bf" src="${esc(c.borboleta)}" alt="">
+          <span class="k">${esc(c.slogan)}</span>
+          <h1>${esc(c.grande)}<span>R$ 10,00</span></h1>
+          <div class="row"><a class="gbtn vidro" href="#todos">${IC.bag}Ver produtos</a><button class="gbtn vidro" data-aba="sobre">${IC.pin}Lojas</button></div>
+        </div>
+        <div class="perks">
+          <div class="perk">${IC.bag}<b>Monte sua sacola</b><small>Escolha produtos e cores</small></div>
+          <div class="perk">${IC.wa}<b>Pedido no WhatsApp</b><small>A gente confirma com você</small></div>
+          <div class="perk">${IC.store}<b>Retire ou receba</b><small>${c.lojas.length} lojas no Rio</small></div>
+        </div>
       </div>
-      <div class="perks">
-        <div class="perk">${IC.bag}<b>Monte sua sacola</b><small>Escolha produtos e cores</small></div>
-        <div class="perk">${IC.wa}<b>Pedido no WhatsApp</b><small>A gente confirma com você</small></div>
-        <div class="perk">${IC.store}<b>Retire ou receba</b><small>${c.lojas.length} lojas no Rio</small></div>
+      <div class="sec" id="sec-ofertas" hidden>
+        <div class="sec-h"><div><span class="kick">Destaques de preço</span><h2>Ofertas da semana</h2></div></div>
+        <div class="grid" id="g-ofertas"></div>
       </div>
       <div class="sec" id="sec-videos" hidden>
         <div class="sec-h"><div><span class="kick">Bella em vídeo</span><h2>Descubra cada detalhe</h2></div></div>
@@ -565,40 +618,49 @@ function render(raw) {
       <div class="sec"><div class="sec-h"><div><span class="kick">Resultado</span><h2>Produtos</h2></div><span class="ct" id="n-busca"></span></div><div class="grid" id="g-busca"></div></div>
     </section>
 
-    <section class="view" id="v-favoritos" hidden>
-      <div class="sec"><div class="sec-h"><div><span class="kick">Guardados por você</span><h2>Seus favoritos</h2></div></div><div class="grid" id="g-favs"></div></div>
-    </section>
+    <section class="view" id="v-sobre" hidden>
+      <article class="about">
+        <span class="mk"><img src="${esc(c.borboleta)}" alt=""></span>
+        <span class="kick">Sobre nós</span>
+        <h1>${esc(c.nome)}</h1>
+        <p>A Bella Mix nasceu na Zona Oeste do Rio com um propósito: tornar a beleza acessível. Nas nossas lojas, você encontra maquiagem, skincare e acessórios para o dia a dia, com um atendimento que faz você se sentir em casa.</p>
+        <p class="slogan">${esc(c.slogan)}</p>
+      </article>
 
-    <section class="view" id="v-perfil" hidden>
-      <div class="cover"><img src="${esc(c.borboleta)}" alt=""></div>
-      <div class="pf">
-        <div class="top-row"><span class="avatar"><img src="${esc(c.borboleta)}" alt=""></span>
-          <div class="stats"><div><b id="st-prod">—</b><small>produtos</small></div><div><b>${c.lojas.length}</b><small>lojas</small></div><div><b id="st-favs">0</b><small>favoritos</small></div></div></div>
-        <div><h2>${esc(c.nome)} by Luciana Valente</h2><p class="sub">Maquiagem e acessórios · Zona Oeste do Rio</p></div>
-        ${c.texto ? `<p class="bio">${esc(c.texto)}</p>` : ''}
-        <div class="two">
-          ${c.insta ? `<a class="btn btn-s" href="${igUrl(c.insta)}" ${ext}>${IC.ig}Instagram</a>` : ''}
-          <a class="btn btn-p" href="https://wa.me/${c.atendimento}?text=${encodeURIComponent(c.msg)}" ${ext}>${IC.wa}WhatsApp</a>
-        </div>
-        ${c.clube.titulo ? `<div class="box club"><span class="kick">Em breve</span><b>${esc(c.clube.titulo)}</b>${c.clube.texto ? `<p>${esc(c.clube.texto)}</p>` : ''}</div>` : ''}
-        <div class="sec-h" style="margin:12px 0 0"><div><span class="kick">Venha nos visitar</span><h2>Nossas lojas</h2></div></div>
-        ${c.lojas.map((l) => { const a = agoraNaLoja(l.horario); return `<article class="box store">
+      <div class="sec"><div class="sec-h"><div><span class="kick">Nossa história</span><h2>${esc(h.chamada || 'Nossa história')}</h2></div></div>
+        ${h.mp4 ? `<div class="hist"><video src="${esc(h.mp4)}" ${h.capa ? `poster="${esc(h.capa)}"` : ''} controls playsinline preload="none"></video></div>`
+          : h.link ? `<a class="hist link" href="${esc(h.link)}" ${ext}>${h.capa ? `<img src="${esc(h.capa)}" alt="">` : `<img class="bf" src="${esc(c.borboleta)}" alt="">`}<span class="play vidro">${IC.play}</span><span class="cap"><b>${esc(h.titulo || 'Assistir o vídeo')}</b><small>Abre no ${h.link.includes('instagram') ? 'Instagram' : 'YouTube'}</small></span></a>`
+          : `<p class="box">${esc(c.texto)}</p>`}
+      </div>
+
+      <div class="sec"><div class="sec-h"><div><span class="kick">Venha nos visitar</span><h2>Nossas lojas</h2></div></div>
+        <div class="stack">${c.lojas.map((l) => { const a = agoraNaLoja(l.horario); return `<article class="box store">
           <div><h3>${esc(l.nome)}</h3><span class="rg">${esc(l.regiao)}</span></div>
           ${a ? `<span class="now ${a.on ? 'on' : 'off'}">${esc(a.txt)}</span>` : ''}
           <div class="info">${l.endereco ? `${IC.pin}<span>${esc(l.endereco)}</span>` : ''}${l.horario.length ? `${IC.clock}<span>${l.horario.map(esc).join('<br>')}</span>` : ''}${l.instagram ? `${IC.ig}<a href="${igUrl(l.instagram)}" ${ext}>@${esc(l.instagram)}</a>` : ''}</div>
           <div class="two">${l.mapa ? `<a class="btn btn-p" href="${maps(l.mapa)}" ${ext}>${IC.route}Como chegar</a>` : ''}${l.whatsapp ? `<a class="btn btn-s" href="${waOf(l.whatsapp)}" ${ext}>${IC.wa}WhatsApp</a>` : ''}</div>
-        </article>`; }).join('')}
-        ${c.contas.length ? `<div class="two">${c.contas.map((a) => `<a class="btn btn-s" href="${igUrl(a.usuario)}" ${ext}>${IC.ig}@${esc(a.usuario)}</a>`).join('')}</div>` : ''}
-        <button class="btn btn-s" id="share">${IC.share}<span>Compartilhar a vitrine</span></button>
-        <p class="foot">© ${new Date().getFullYear()} ${esc(c.nome)} · Preços e disponibilidade confirmados no atendimento.</p>
+        </article>`; }).join('')}</div>
       </div>
+
+      <div class="sec"><div class="sec-h"><div><span class="kick">Fale com a gente</span><h2>Instagram e WhatsApp</h2></div></div>
+        <div class="stack">
+          ${(c.contas.length ? c.contas : c.insta ? [{ usuario: c.insta, lojas: '' }] : []).map((a) => `<a class="box linkrow" href="${igUrl(a.usuario)}" ${ext}><span class="ic">${IC.ig}</span><span><b>@${esc(a.usuario)}</b>${a.lojas ? `<small>${esc(a.lojas)}</small>` : ''}</span>${IC.right}</a>`).join('')}
+          <a class="box linkrow" href="https://wa.me/${c.atendimento}?text=${encodeURIComponent(c.msg)}" ${ext}><span class="ic">${IC.wa}</span><span><b>WhatsApp Bella Mix</b><small>Dúvidas, pedidos e atendimento</small></span>${IC.right}</a>
+        </div>
+      </div>
+
+      ${c.clube.titulo ? `<div class="sec"><div class="box club"><span class="kick">Em breve</span><b>${esc(c.clube.titulo)}</b>${c.clube.texto ? `<p>${esc(c.clube.texto)}</p>` : ''}</div></div>` : ''}
+      <div class="sec"><button class="btn btn-s" id="share">${IC.share}<span>Compartilhar a vitrine</span></button></div>
+      <p class="foot">© ${new Date().getFullYear()} ${esc(c.nome)} · Preços e disponibilidade confirmados no atendimento.</p>
     </section>
+
+    <section class="view" id="v-perfil" hidden><div id="conta"></div></section>
   </main>
 
   <nav class="tabs" aria-label="Menu"><div class="wrap"><div class="tabbar">
     <button class="tab" data-aba="inicio">${IC.home}Início</button>
     <button class="tab" data-aba="buscar">${IC.search}Buscar</button>
-    <button class="tab" data-aba="favoritos">${IC.heart}Favoritos</button>
+    <button class="tab" data-aba="sobre">${IC.info}Sobre nós</button>
     <button class="tab" data-sacola>${IC.bag}Sacola<span class="badge" data-nsacola hidden>0</span></button>
     <button class="tab" data-aba="perfil">${IC.user}Perfil</button>
   </div></div></nav>
@@ -610,18 +672,159 @@ function render(raw) {
   desenhar();
 }
 
+// ---------- Área da cliente (login da própria Supabase do Quero Comprar; regra de acesso no servidor) ----------
+const SESS = 'bm-sessao';
+const A = { s: guarda.get(SESS, null), perfil: null, carregando: false, erro: '', ok: '' };
+const authFetch = (path, opt) => fetch(QC + path, Object.assign({ credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }, opt, {
+  headers: Object.assign({ apikey: QC_KEY, 'Content-Type': 'application/json' }, (opt && opt.headers) || {}) }));
+const msgAuth = (j) => { const m = String((j && (j.msg || j.error_description || j.message || j.error_code)) || '');
+  if (/invalid.*(login|credentials|grant)/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/not.*confirmed/i.test(m)) return 'Confirme o seu e-mail pelo link que enviamos e depois entre.';
+  if (/already|registered|exists/i.test(m)) return 'Este e-mail já tem conta. Toque em Entrar.';
+  if (/password/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
+  if (/signup.*disabled|not allowed/i.test(m)) return 'O cadastro de clientes ainda não foi liberado.';
+  if (/rate|too many/i.test(m)) return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+  return 'Não foi possível agora. Tente de novo em instantes.'; };
+function guardarSessao(j) { A.s = j && j.access_token ? { at: j.access_token, rt: j.refresh_token, exp: Date.now() + ((Number(j.expires_in) || 3600) - 60) * 1000, uid: uuid(j.user && j.user.id), email: texto(j.user && j.user.email, 200) } : null; guarda.set(SESS, A.s); }
+async function tokenValido() {
+  if (!A.s) return '';
+  if (Date.now() < A.s.exp) return A.s.at;
+  const r = await authFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: A.s.rt }) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) { guardarSessao(null); return ''; }
+  guardarSessao(j); return A.s.at;
+}
+async function carregarPerfil() {
+  const tk = await tokenValido(); if (!tk) { A.perfil = null; return; }
+  const r = await authFetch('/rest/v1/qc_customers?select=name,phone&id=eq.' + A.s.uid, { headers: { Authorization: 'Bearer ' + tk } });
+  const j = r.ok ? await r.json() : [];
+  A.perfil = Array.isArray(j) && j[0] ? { nome: texto(j[0].name, 120), tel: texto(j[0].phone, 20) } : { nome: '', tel: '' };
+}
+async function salvarPerfil(nome, tel, email) {
+  const tk = await tokenValido(); if (!tk) throw new Error('Sua sessão terminou. Entre de novo.');
+  const corpo = JSON.stringify({ name: nome, phone: tel.replace(/\D/g, '') || null });
+  const hd = { Authorization: 'Bearer ' + tk, Prefer: 'return=representation' };
+  let r = await authFetch('/rest/v1/qc_customers?id=eq.' + A.s.uid, { method: 'PATCH', headers: hd, body: corpo });
+  let j = await r.json().catch(() => []);
+  if (r.ok && Array.isArray(j) && !j.length) { r = await authFetch('/rest/v1/qc_customers', { method: 'POST', headers: hd, body: JSON.stringify({ id: A.s.uid, name: nome, phone: tel.replace(/\D/g, '') || null }) }); j = await r.json().catch(() => []); }
+  if (!r.ok) throw new Error('Confira o nome (mínimo 2 letras) e o telefone com DDD.');
+  let aviso = 'Dados salvos.';
+  if (email && email.toLowerCase() !== (A.s.email || '').toLowerCase()) {
+    const u = await authFetch('/auth/v1/user', { method: 'PUT', headers: { Authorization: 'Bearer ' + tk }, body: JSON.stringify({ email }) });
+    if (!u.ok) throw new Error(msgAuth(await u.json().catch(() => null)));
+    aviso = 'Dados salvos. Para trocar o e-mail, confirme pelo link que enviamos para o novo endereço.';
+  }
+  await carregarPerfil(); return aviso;
+}
+function desenharConta() {
+  const el = document.getElementById('conta'); if (!el) return;
+  const favs = S.cat.P.filter((p) => S.favs.includes(p.id));
+  const favHtml = `<div class="sec"><div class="sec-h"><div><span class="kick">Guardados por você</span><h2>Meus favoritos</h2></div><span class="ct">${favs.length}</span></div>
+    <div class="grid">${grade(favs, vazio('Nenhum favorito ainda', 'Toque no coração dos produtos para guardar aqui.', '<button class="btn btn-p" style="width:auto" data-aba="inicio">Ver produtos</button>'))}</div></div>`;
+  const aviso = (A.erro ? `<div class="err" role="alert">${esc(A.erro)}</div>` : '') + (A.ok ? `<div class="okmsg" role="status">${esc(A.ok)}</div>` : '');
+  if (!A.s) {
+    el.innerHTML = `<div class="acc">
+      <span class="avatar"><img src="${esc(S.c.borboleta)}" alt=""></span>
+      <h2>Sua conta Bella Mix</h2>
+      <p>Entre para guardar seus dados e agilizar os próximos pedidos.</p>
+      ${aviso}
+      <div class="two"><button class="btn btn-p" data-conta="entrar">Entrar</button><button class="btn btn-s" data-conta="criar">Criar conta</button></div>
+    </div>${favHtml}`;
+    return;
+  }
+  const p = A.perfil || { nome: '', tel: '' };
+  el.innerHTML = `<div class="acc">
+      <span class="avatar"><img src="${esc(S.c.borboleta)}" alt=""></span>
+      <span class="kick">Meu perfil</span>
+      <h2>${esc(p.nome || 'Olá!')}</h2>
+      <p>${esc(A.s.email || '')}</p>
+    </div>
+    <form class="box form" id="f-perfil" novalidate>
+      <label class="fld">Nome<input class="inp" id="p-nome" maxlength="120" autocomplete="name" value="${esc(p.nome)}"></label>
+      <label class="fld">E-mail<input class="inp" id="p-email" type="email" maxlength="200" autocomplete="email" value="${esc(A.s.email || '')}"></label>
+      <label class="fld">Telefone (WhatsApp com DDD)<input class="inp" id="p-tel" inputmode="tel" maxlength="20" autocomplete="tel" value="${esc(telFmt(p.tel))}"></label>
+      ${aviso}
+      <button class="btn btn-p" id="p-salvar" ${A.carregando ? 'disabled' : ''}>${A.carregando ? 'Salvando…' : 'Salvar meus dados'}</button>
+      <button class="btn btn-s" type="button" data-conta="sair">Sair da conta</button>
+    </form>${favHtml}`;
+  document.getElementById('f-perfil').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nome = document.getElementById('p-nome').value.trim(), tel = document.getElementById('p-tel').value.trim(), email = document.getElementById('p-email').value.trim();
+    A.erro = ''; A.ok = '';
+    if (nome.length < 2) { A.erro = 'Informe o seu nome.'; return desenharConta(); }
+    if (tel && tel.replace(/\D/g, '').length < 10) { A.erro = 'Confira o telefone com DDD.'; return desenharConta(); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { A.erro = 'Confira o e-mail.'; return desenharConta(); }
+    A.carregando = true; desenharConta();
+    try { A.ok = await salvarPerfil(nome, tel, email); const d = guarda.get('bm-dados', {}) || {}; guarda.set('bm-dados', Object.assign(d, { nome, tel })); } catch (er) { A.erro = er.message; }
+    A.carregando = false; desenharConta();
+  });
+}
+function formConta(tipo) {
+  abrirFolha(`${cab(tipo === 'criar' ? 'Criar conta' : 'Entrar')}
+    <form class="form" id="f-conta" novalidate>
+      ${tipo === 'criar' ? `<label class="fld">Nome<input class="inp" id="c-nome" maxlength="120" autocomplete="name"></label>
+      <label class="fld">Telefone (WhatsApp com DDD)<input class="inp" id="c-tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="21 98888-7777"></label>` : ''}
+      <label class="fld">E-mail<input class="inp" id="c-email" type="email" maxlength="200" autocomplete="email"></label>
+      <label class="fld">Senha<input class="inp" id="c-senha" type="password" minlength="8" maxlength="72" autocomplete="${tipo === 'criar' ? 'new-password' : 'current-password'}"></label>
+      ${tipo === 'criar' ? '<label class="ok"><input type="checkbox" id="c-ok"><span>Autorizo a Bella Mix a guardar meu nome, e-mail e telefone para atender meus pedidos. Os dados não são vendidos nem usados para propaganda.</span></label>' : ''}
+      <div id="c-err"></div>
+      <button class="btn btn-p" id="c-enviar">${tipo === 'criar' ? 'Criar minha conta' : 'Entrar'}</button>
+      <button class="btn btn-s" type="button" id="c-trocar">${tipo === 'criar' ? 'Já tenho conta' : 'Criar uma conta'}</button>
+    </form>`);
+  document.getElementById('c-trocar').addEventListener('click', () => formConta(tipo === 'criar' ? 'entrar' : 'criar'));
+  document.getElementById('f-conta').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const g = (id) => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };
+    const erro = (m) => { document.getElementById('c-err').innerHTML = `<div class="err" role="alert">${esc(m)}</div>`; };
+    const email = g('c-email'), senha = document.getElementById('c-senha').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro('Confira o e-mail.');
+    if (senha.length < 8) return erro('A senha precisa ter pelo menos 8 caracteres.');
+    if (tipo === 'criar') {
+      if (g('c-nome').length < 2) return erro('Informe o seu nome.');
+      if (g('c-tel') && g('c-tel').replace(/\D/g, '').length < 10) return erro('Confira o telefone com DDD.');
+      if (!document.getElementById('c-ok').checked) return erro('Para criar a conta, aceite o uso dos seus dados.');
+    }
+    const bt = document.getElementById('c-enviar'); bt.disabled = true; bt.textContent = 'Aguarde…';
+    try {
+      if (tipo === 'criar') {
+        const r = await authFetch('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password: senha, data: { name: g('c-nome'), phone: g('c-tel').replace(/\D/g, '') } }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error(msgAuth(j));
+        if (j && j.access_token) { guardarSessao(j); await salvarPerfil(g('c-nome'), g('c-tel'), ''); A.ok = 'Conta criada!'; }
+        else { A.ok = 'Conta criada! Confirme o seu e-mail pelo link que enviamos e depois toque em Entrar.'; }
+      } else {
+        const r = await authFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email, password: senha }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error(msgAuth(j));
+        guardarSessao(j); await carregarPerfil();
+        const meta = (j.user && j.user.user_metadata) || {};
+        if (A.perfil && !A.perfil.nome && texto(meta.name, 120).length >= 2) await salvarPerfil(texto(meta.name, 120), texto(meta.phone, 20), '');
+        A.ok = '';
+      }
+      A.erro = ''; fecharFolha(); S.aba = 'perfil'; desenhar();
+    } catch (er) { bt.disabled = false; bt.textContent = tipo === 'criar' ? 'Criar minha conta' : 'Entrar'; erro(er.message); }
+  });
+}
+async function sair() {
+  const tk = A.s && A.s.at;
+  guardarSessao(null); A.perfil = null; A.ok = ''; A.erro = '';
+  if (tk) authFetch('/auth/v1/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + tk } }).catch(() => {});
+  desenhar();
+}
+
 // ---------- Cliques ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-aba],[data-sacola],[data-add],[data-ver],[data-fav],.chip,[data-video],[data-fechar],#share');
+  const t = e.target.closest('[data-aba],[data-sacola],[data-add],[data-ver],[data-fav],.chip,[data-video],[data-fechar],[data-conta],#share');
   if (!t || !S.c) return;
   if (t.closest('#folha-pn') && !t.hasAttribute('data-fechar') && !t.hasAttribute('data-aba')) return;
   if (t.hasAttribute('data-fechar')) { fecharFolha(); if (!t.hasAttribute('data-aba')) return; }
-  if (t.dataset.aba) { e.preventDefault(); S.aba = t.dataset.aba; if (S.aba !== 'buscar') S.busca = ''; desenhar(); window.scrollTo({ top: 0 }); if (S.aba === 'buscar') setTimeout(() => { const b = document.getElementById('busca'); if (b) { b.value = S.busca; b.focus(); } }, 50); return; }
+  if (t.dataset.conta) { if (t.dataset.conta === 'sair') return sair(); A.erro = ''; A.ok = ''; return formConta(t.dataset.conta); }
+  if (t.dataset.aba) { e.preventDefault(); S.aba = t.dataset.aba; if (S.aba !== 'buscar') S.busca = ''; if (S.aba === 'perfil' && A.s && !A.perfil) carregarPerfil().then(desenhar, desenhar); desenhar(); window.scrollTo({ top: 0 }); if (S.aba === 'buscar') setTimeout(() => { const b = document.getElementById('busca'); if (b) { b.value = S.busca; b.focus(); } }, 50); return; }
   if (t.hasAttribute('data-sacola')) return abrirSacola();
   if (t.dataset.fav) { favoritar(t.dataset.fav); return desenhar(); }
   if (t.dataset.add) { const p = prodPorId().get(t.dataset.add); if (!p) return; if (varsDe(p.id).length) verProduto(p.id); else { mexer(p.id, 1); desenhar(); } return; }
   if (t.dataset.ver) return verProduto(t.dataset.ver);
-  if (t.classList.contains('chip')) { S.filtro = t.dataset.f || ''; if (S.aba === 'favoritos') S.aba = 'inicio'; desenhar(); const g = document.getElementById(S.aba === 'inicio' ? 'todos' : 'g-busca'); if (g && S.aba === 'inicio') g.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (t.classList.contains('chip')) { S.filtro = t.dataset.f || ''; desenhar(); const g = document.getElementById('todos'); if (g && S.aba === 'inicio' && S.filtro) g.scrollIntoView({ behavior: 'smooth' }); return; }
   if (t.dataset.video) return abrirVideo(+t.dataset.video);
   if (t.id === 'share') compartilhar(t);
 });
@@ -798,9 +1001,10 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
     qcGet('qc_products?select=id,name,brand,description,category_id,price,promo_price,promo_active,promo_from,promo_until,image_path,in_stock,highlight,highlight_sort&active=eq.true&order=name&limit=2000'),
     qcGet('qc_product_variants?select=id,product_id,name,color_hex,image_path,in_stock&active=eq.true&order=sort,name&limit=5000'),
     qcGet('qc_categories?select=id,name&active=eq.true&order=sort,name'),
-    qcGet('qc_stores?select=id,name,whatsapp,address,pickup,delivery,delivery_note&active=eq.true&order=sort')
+    qcGet('qc_stores?select=id,name,whatsapp,address,pickup,delivery,delivery_note&active=eq.true&order=sort'),
+    qcGet('qc_storefront?select=settings&id=eq.1').catch(() => [])
   ]))
-  .then(([p, v, c, l]) => { S.cat = limparCatalogo(p, v, c, l); })
+  .then(([p, v, c, l, sf]) => { S.cat = limparCatalogo(p, v, c, l); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
   .then(() => { S.carregou = true; desenhar(); });
 </script>

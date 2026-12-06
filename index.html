@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m2L4iCKfI/IXigsQ03dOifO6LHOJ6260DuvfcneEbEY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BG1/FXO51GtVcYrQiWSxjwrsSTXF8fSVp5NGJJ8y/1E='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -336,7 +336,7 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 /* Privacidade */
 .priv{position:fixed;z-index:45;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + var(--tab-h) + 20px);padding:0 12px;display:flex;justify-content:center;animation:sobe .3s ease}
 .priv-pn{width:100%;max-width:520px;background:var(--card);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:0 0 0 1px var(--bd),0 18px 40px -14px rgba(38,25,31,.45)}
-.priv h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.priv h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
 .priv p{font-size:14px;line-height:1.45}
 .priv .mu{color:var(--mu);font-size:13px}
 .priv-bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px}
@@ -857,7 +857,9 @@ function avisoPrivacidade() {
   if (guarda.get(PRIV, null) || document.getElementById('aviso-priv')) return;
   const el = document.createElement('div');
   el.id = 'aviso-priv'; el.className = 'priv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'priv-t');
-  el.innerHTML = `<div class="priv-pn"><p id="priv-t">Sem cookies de propaganda. Guardamos só sua sacola, favoritos e login neste aparelho.</p>
+  el.innerHTML = `<div class="priv-pn"><h2 id="priv-t">Sua privacidade</h2>
+    <p>Não usamos cookies de propaganda nem rastreadores. Neste aparelho guardamos só sua sacola, favoritos e login.</p>
+    <p class="mu">Seus dados servem apenas para atender seus pedidos e nunca são vendidos.</p>
     <div class="priv-bt"><button class="btn btn-s" data-privacidade>Saiba mais</button><button class="btn btn-p" id="priv-ok">Entendi</button></div></div>`;
   document.body.appendChild(el);
   document.getElementById('priv-ok').addEventListener('click', () => { guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); fecharAviso(); });

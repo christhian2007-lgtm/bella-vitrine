@@ -49,3 +49,9 @@
   `qc_storefront.settings.pages` ('tudo' ou id da categoria → {videos, prices}). Sem registro: Tudo ligado, categorias desligadas.
   Painel do Quero Comprar → Vitrine → seção "3b Páginas do catálogo" (ramo `vitrine-clientes`, não publicado).
   Fora dessas páginas o cartão mostra o preço normal, sem selo de oferta.
+
+## Publicado (06/12, 09h30)
+- Nova vitrine no ar (main). Bella Anjo (Clientes com meio de cadastro) e Quero Comprar (opções por página) publicados.
+- Quero Comprar: lojas ativas com WhatsApp central 5521971471281, retirada e entrega ligadas; Jardim Maravilha desativada.
+- Sincronização de clientes: cron 'bella-vitrine-clientes' a cada 10 min no Bella Anjo (bella_private.vitrine_sync).
+- Pendências no painel do Supabase (dona): confirmação de e-mail, proteção de senha vazada, CAPTCHA (Turnstile) no cadastro/login.

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GrWcSd/P/vBX71kkNR6XMMqdhrI6dSZb5STG621rYFY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tIqNNUwg7SQzMpZ+vkLGYidU161JkICaQMmuNOZgP4c='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -226,6 +226,15 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .pd{display:grid;gap:12px}
 .pd .ph{position:relative;border-radius:var(--r-card);aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;background:var(--bg-top);box-shadow:0 0 0 1px var(--bd)}
 .pd .ph img.f{width:100%;height:100%;object-fit:cover}
+.gal{position:relative}
+.pd .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;place-items:initial}
+.pd .trilho::-webkit-scrollbar{display:none}
+.pd .trilho img.f{flex:0 0 100%;scroll-snap-align:center}
+.gseta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd9;color:var(--pk-tx);font-size:26px;line-height:1;box-shadow:0 2px 8px #0000001f;cursor:pointer}
+.gseta.e{left:8px}.gseta.d{right:8px}
+.pontos{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.pontos i{width:7px;height:7px;border-radius:50%;background:#ffffffb3;box-shadow:0 0 0 1px #0000001a}
+.pontos i.on{background:var(--pk)}
 .pd h3{font-size:22px;font-weight:700;line-height:1.2}
 .pd .price b{font-size:28px}
 .ok-tag{display:inline-flex;width:max-content;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:var(--ok);background:var(--ok-bg)}
@@ -393,6 +402,7 @@ const IC = {
 const SUPA = 'https://iutpfqjkrpyblvtdzaza.supabase.co/storage/v1/object/public/vitrine-publico/';
 const QC = 'https://yijwqrrrelkairtibrtt.supabase.co';
 const QC_KEY = 'sb_publishable_1MRzU9nGgxWThKrY5rRBzg_-bIf6_Dv'; // chave pública: só lê o catálogo e envia pedido (regras no servidor)
+const BELLA = 'https://iutpfqjkrpyblvtdzaza.supabase.co', BELLA_KEY = 'sb_publishable_VpcDhTd1ZjNQrmMO8lhO_Q_lYBaDR1A'; // chave pública: só lê as fotos extras dos produtos
 const QC_PUB = QC + '/storage/v1/object/public/';
 const ATENDIMENTO = '5521971471281'; // WhatsApp central do Bella Atendimento
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"'`]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;', '`':'&#96;' }[c]));
@@ -458,7 +468,7 @@ const qcGet = (path) => fetch(QC + '/rest/v1/' + path, { headers: { apikey: QC_K
 function limparCatalogo(prods, vars, cats, lojas, estoque) {
   const P = lista(prods, 2000).map((p) => ({
     id: uuid(p.id), nome: texto(p.name, 150), marca: texto(p.brand, 80), desc: texto(p.description, 2000), cat: uuid(p.category_id),
-    preco: Number(p.price) || 0, promo: promoAtiva(p) ? Number(p.promo_price) : null, foto: qcFoto(p.image_path), tem: !!p.in_stock,
+    preco: Number(p.price) || 0, promo: promoAtiva(p) ? Number(p.promo_price) : null, foto: qcFoto(p.image_path), bid: uuid(p.bella_item_id), tem: !!p.in_stock,
     destaque: p.highlight === 'lancamento' || p.highlight === 'promocao' ? p.highlight : '',
     video: qcVideo(p.video_path), videoCapa: qcFoto(p.video_poster), videoTitulo: texto(p.video_title, 60), ordem: Number(p.highlight_sort) || 0
   })).filter((p) => p.id && p.nome && p.preco > 0);
@@ -957,13 +967,31 @@ function fecharFolha() {
 }
 const cab = (t) => `<div class="hd"><h2 id="folha-t">${t}</h2><button class="x" data-fechar aria-label="Fechar">${IC.close}</button></div>`;
 
+// Fotos extras do produto (vêm da Central da Loja): só caminhos das nossas fotos públicas
+function maisFotos(P, fx) {
+  if (!fx || typeof fx !== 'object' || Array.isArray(fx)) return;
+  P.forEach((p) => { const a = p.bid && fx[p.bid]; if (!Array.isArray(a)) return;
+    const fs = a.slice(0, 6).map((x) => (typeof x === 'string' && /^fotos\/produtos\/[0-9a-f-]{36}\.jpg$/.test(x) ? foto(SUPA + x) : '')).filter(Boolean);
+    if (fs.length > 1) p.fotos = fs; });
+}
+const galeria = (p) => !p.fotos ? `<div class="ph">${ph(p.foto, p.nome)}</div>`
+  : `<div class="gal"><div class="ph trilho" tabindex="0" role="group" aria-label="Fotos do produto">${p.fotos.map((f, i) => `<img class="f" src="${esc(f)}" alt="${esc(p.nome)} · foto ${i + 1} de ${p.fotos.length}" loading="lazy" decoding="async">`).join('')}</div>
+    <button type="button" class="gseta e" data-g="-1" aria-label="Foto anterior">‹</button><button type="button" class="gseta d" data-g="1" aria-label="Próxima foto">›</button>
+    <div class="pontos" aria-hidden="true">${p.fotos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
+function ligarGaleria() {
+  const t = document.querySelector('#folha .trilho'); if (!t) return;
+  const ps = document.querySelectorAll('#folha .pontos i'), at = () => Math.round(t.scrollLeft / t.clientWidth);
+  t.addEventListener('scroll', () => { const n = at(); ps.forEach((x, i) => x.classList.toggle('on', i === n)); }, { passive: true });
+  document.querySelectorAll('#folha [data-g]').forEach((b) => b.addEventListener('click', () => t.scrollTo({ left: (at() + +b.dataset.g) * t.clientWidth, behavior: 'smooth' })));
+}
+
 function verProduto(pid) {
   const p = prodPorId().get(pid); if (!p) return;
   const vs = varsDe(p.id);
   const desenhar1 = () => {
     abrirFolha(`${cab(p.marca ? esc(p.marca) : 'Produto')}
       <div class="pd">
-        <div class="ph">${ph(p.foto, p.nome)}</div>
+        ${galeria(p)}
         <h3>${esc(p.nome)}</h3>
         <span class="ok-tag${p.tem ? '' : ' no'}">${p.tem ? 'Disponível' : 'Esgotado'}</span>
         <span class="price"><b>${brl(preco(p))}</b>${p.promo != null ? `<s>${brl(p.preco)}</s>` : ''}</span>
@@ -974,6 +1002,7 @@ function verProduto(pid) {
         <button class="btn btn-s" data-fechar>Continuar comprando</button>
       </div>`);
     document.querySelectorAll('#folha [data-k]').forEach((b) => b.addEventListener('click', () => { mexer(b.dataset.k, +b.dataset.d); desenhar1(); }));
+    ligarGaleria();
   };
   desenhar1();
 }
@@ -1106,14 +1135,16 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
   .then((j) => { if (!mostrou || JSON.stringify(j) !== JSON.stringify(guarda.get(GUARDA, null))) render(j); mostrou = true; guarda.set(GUARDA, j); })
   .catch(() => { if (!mostrou) document.getElementById('site').innerHTML = '<div class="load">Não conseguimos carregar agora. Confira a internet e tente de novo.</div>'; })
   .then(() => Promise.all([
-    qcGet('qc_products?select=id,name,brand,description,category_id,price,promo_price,promo_active,promo_from,promo_until,image_path,in_stock,highlight,highlight_sort,video_path,video_poster,video_title&active=eq.true&order=name&limit=2000'),
+    qcGet('qc_products?select=id,name,brand,description,category_id,price,promo_price,promo_active,promo_from,promo_until,image_path,bella_item_id,in_stock,highlight,highlight_sort,video_path,video_poster,video_title&active=eq.true&order=name&limit=2000'),
     qcGet('qc_product_variants?select=id,product_id,name,color_hex,image_path,in_stock&active=eq.true&order=sort,name&limit=5000'),
     qcGet('qc_categories?select=id,name&active=eq.true&order=sort,name'),
     qcGet('qc_stores?select=id,name,whatsapp,address,pickup,delivery,delivery_note&active=eq.true&order=sort'),
     qcGet('qc_storefront?select=settings&id=eq.1').catch(() => []),
-    qcGet('qc_stock?select=product_id,variant_id,store_id,available&limit=20000').catch(() => [])
+    qcGet('qc_stock?select=product_id,variant_id,store_id,available&limit=20000').catch(() => []),
+    fetch(BELLA + '/rest/v1/rpc/bella_vitrine_fotos_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
   ]))
-  .then(([p, v, c, l, sf, es]) => { S.cat = limparCatalogo(p, v, c, l, es); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
+  .then(([p, v, c, l, sf, es, fx]) => { S.cat = limparCatalogo(p, v, c, l, es); maisFotos(S.cat.P, fx); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
   .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); voltaDoEmail().catch(() => {}); });
 </script>

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oNkKv9XE+7NOB3iqMyDAhu13RVS4BQoPeov0DL3ZZcw='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sdo4A9hkht9nUEs9WMTlU7IwpaJQgJTUqw1P9QnXvBY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -1122,19 +1122,20 @@ function limparKits(kt) {
       if (vs.length && !v) return null;
       return { p, v, q: Math.max(1, Math.min(20, Number(x.qty) | 0)) }; });
     const emb = pb.get(uuid(k && k.wrap_item_id)) || null, modo = ['inclusa', 'opcional'].includes(k && k.wrap_mode) ? k.wrap_mode : '';
-    if (emb && modo) emb.emb = true;
+    const laco = pb.get(uuid(k && k.bow_item_id)) || null;
+    if (emb && modo) emb.emb = true; if (laco) laco.emb = true;
     return { id: uuid(k && k.id), nome: texto(k && k.name, 80), desc: texto(k && k.description, 600), foto: qcFoto(k && k.photo ? 'bella/' + k.photo : ''),
-      linhas, ok: its.length > 0 && linhas.every(Boolean), emb: modo ? emb : null, embModo: emb ? modo : '' };
+      linhas, ok: its.length > 0 && linhas.every(Boolean), emb: modo ? emb : null, embModo: emb ? modo : '', laco };
   }).filter((k) => k.id && k.nome && k.ok);
 }
 const kitPronto = (k) => k.linhas.length && k.linhas.every((l) => l.p);
-const kitTotal = (k, comEmb) => k.linhas.reduce((a, l) => a + preco(l.p) * l.q, 0) + (k.emb && (k.embModo === 'inclusa' || comEmb) ? preco(k.emb) : 0);
-const kitLinhas = (k, comEmb) => [...k.linhas, ...(k.emb && (k.embModo === 'inclusa' || comEmb) ? [{ p: k.emb, v: null, q: 1 }] : [])];
+const kitTotal = (k, comEmb, comLaco) => kitLinhas(k, comEmb, comLaco).reduce((a, l) => a + preco(l.p) * l.q, 0);
+const kitLinhas = (k, comEmb, comLaco) => [...k.linhas, ...(k.emb && (k.embModo === 'inclusa' || comEmb) ? [{ p: k.emb, v: null, q: 1 }] : []), ...(k.laco && comLaco ? [{ p: k.laco, v: null, q: 1 }] : [])];
 // lojas que têm TUDO do kit on-line agora
 const kitLojas = (k) => S.cat.L.filter((lj) => lj.ok && kitLinhas(k, false).every((l) => l.p.tem && (!l.v || l.v.tem) && lojaTem(l, lj.id))).map((lj) => lj.id);
 function abrirKit(id) {
   const k = (S.kits || []).find((x) => x.id === id); if (!k) return;
-  let comEmb = k.embModo === 'inclusa', pos = false;
+  let comEmb = k.embModo === 'inclusa', comLaco = false, pos = false;
   const desenharK = () => {
     const lojas = kitLojas(k), ok = lojas.length > 0;
     abrirFolha(`${cab('Kit para presentear')}
@@ -1149,15 +1150,17 @@ function abrirKit(id) {
           ${k.emb && k.embModo === 'inclusa' ? `<div class="kli emb"><span class="th gi">${IC_GIFT}</span><span class="t"><b>Embalagem de presente</b><small>${esc(k.emb.nome)} · já vem no kit</small></span><em>${brl(preco(k.emb))}</em></div>` : ''}
         </div>
         ${k.emb && k.embModo === 'opcional' ? `<label class="kemb"><input type="checkbox" id="k-emb"${comEmb ? ' checked' : ''}><span class="gi">${IC_GIFT}</span><span><b>Quero embalagem de presente</b><small>${esc(k.emb.nome)} · + ${brl(preco(k.emb))}</small></span></label>` : ''}
-        <span class="price"><b>${brl(kitTotal(k, comEmb))}</b></span>
+        ${k.laco ? `<label class="kemb"><input type="checkbox" id="k-laco"${comLaco ? ' checked' : ''}><span class="gi">${IC_GIFT}</span><span><b>Quero laço de presente</b><small>${esc(k.laco.nome)} · + ${brl(preco(k.laco))}</small></span></label>` : ''}
+        <span class="price"><b>${brl(kitTotal(k, comEmb, comLaco))}</b></span>
         ${ok ? (pos ? `<button class="btn btn-p" id="k-sac">${IC.check}Kit na sacola · ver sacola</button>` : `<button class="btn btn-p" id="k-add">${IC.bag}Adicionar kit à sacola</button>`) : ''}
         <button class="btn btn-s" data-fechar>Continuar comprando</button>
       </div>`);
     const cb = document.getElementById('k-emb'); if (cb) cb.addEventListener('change', () => { comEmb = cb.checked; pos = false; desenharK(); });
+    const cl = document.getElementById('k-laco'); if (cl) cl.addEventListener('change', () => { comLaco = cl.checked; pos = false; desenharK(); });
     const ad = document.getElementById('k-add');
     if (ad) ad.addEventListener('click', () => { const a = brindeAgora();
       if (lojas.length === 1 && !S.loja) { S.loja = lojas[0]; guarda.set('bm-loja', S.loja); }
-      kitLinhas(k, comEmb).forEach((l) => { const key = l.v ? l.p.id + '|' + l.v.id : l.p.id; S.sacola[key] = Math.min(99, (S.sacola[key] || 0) + l.q); });
+      kitLinhas(k, comEmb, comLaco).forEach((l) => { const key = l.v ? l.p.id + '|' + l.v.id : l.p.id; S.sacola[key] = Math.min(99, (S.sacola[key] || 0) + l.q); });
       guarda.set('bm-sacola', S.sacola); contarSacola(); pos = true; desenharK(); desenhar(); comemorar(a); });
     const vs1 = document.getElementById('k-sac'); if (vs1) vs1.addEventListener('click', () => abrirSacola());
     document.querySelectorAll('#folha [data-kver]').forEach((b) => b.addEventListener('click', () => verProduto(b.dataset.kver)));

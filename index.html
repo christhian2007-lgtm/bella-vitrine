@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tIqNNUwg7SQzMpZ+vkLGYidU161JkICaQMmuNOZgP4c='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NnLDeQSujhPc70j0zUKm2XkwW9Xi0Xvih9EyurMfBFk='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -235,6 +235,40 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .pontos{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pontos i{width:7px;height:7px;border-radius:50%;background:#ffffffb3;box-shadow:0 0 0 1px #0000001a}
 .pontos i.on{background:var(--pk)}
+/* Brindes (mesmos do PDV) */
+.gf-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:inset 0 1px 0 #ffffff59,0 10px 22px -10px rgba(178,58,110,.6);flex:none}
+.gf-ic svg{width:30px;height:30px}
+.gf-pop{display:grid;gap:14px;padding-top:10px}
+.gf-hero{position:relative;overflow:hidden;border-radius:22px;background:var(--grad);color:#fff;padding:22px 18px 18px;display:grid;gap:6px;box-shadow:inset 0 1px 0 #ffffff59}
+.gf-hero:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffffff55,#ffffff00 70%)}
+.gf-hero .k{font-size:11px;font-weight:800;letter-spacing:.18em;opacity:.95}
+.gf-hero h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.gf-hero p{font-size:14px;opacity:.95}
+.gf-hero .gf-ic{position:absolute;right:16px;top:18px;background:#ffffff33;box-shadow:inset 0 1px 0 #ffffff80;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gf-tiers{display:grid;gap:8px}
+.gf-t{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--bd)}
+.gf-t .v{flex:none;min-width:74px;text-align:center;padding:6px 10px;border-radius:999px;background:var(--pk-soft);color:var(--pk-tx);font-weight:800;font-size:13px}
+.gf-t b{font-size:15px;font-weight:700}
+.gf-t small{display:block;color:var(--mu);font-size:12.5px}
+.gf-note{color:var(--mu);font-size:12.5px;text-align:center}
+.gf-bar{display:grid;gap:10px;padding:14px;border-radius:var(--r-card);background:var(--card);box-shadow:0 0 0 1px var(--bd)}
+.gf-bar .gf-hd{display:flex;gap:12px;align-items:center}
+.gf-bar .gf-ic{width:44px;height:44px;border-radius:14px}.gf-bar .gf-ic svg{width:24px;height:24px}
+.gf-bar b{font-size:15px}.gf-nm{font-style:normal;font-weight:700;color:var(--pk-tx)}.gf-bar small{display:block;color:var(--mu);font-size:13px}
+.gf-trk{height:10px;border-radius:999px;background:var(--pk-soft);overflow:hidden}
+.gf-trk i{display:block;height:100%;border-radius:999px;background:var(--grad);box-shadow:inset 0 1px 0 #ffffff66;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.gf-got{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#E9F7EF;color:#1D6B3F;font-size:13.5px;font-weight:700}
+.gf-cel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gf-cel .pn{position:relative;width:100%;max-width:360px;border-radius:28px;background:var(--bg);padding:26px 20px 18px;display:grid;justify-items:center;gap:10px;text-align:center;box-shadow:0 30px 60px -20px rgba(38,25,31,.5);animation:gfpop .45s cubic-bezier(.2,1.3,.4,1)}
+.gf-cel .gf-ic{width:84px;height:84px;border-radius:26px}.gf-cel .gf-ic svg{width:44px;height:44px}
+.gf-cel h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.gf-cel .nm{font-size:17px;font-weight:700;color:var(--pk-tx)}
+.gf-cel p{color:var(--mu);font-size:14px}
+.gf-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px}
+.gf-conf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:gfcai 2.4s ease-in forwards}
+@keyframes gfpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes gfcai{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gf-cel .pn,.gf-conf i{animation:none}.gf-conf{display:none}}
 .pd h3{font-size:22px;font-weight:700;line-height:1.2}
 .pd .price b{font-size:28px}
 .ok-tag{display:inline-flex;width:max-content;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:var(--ok);background:var(--ok-bg)}
@@ -512,7 +546,7 @@ function linhas() {
   return Object.entries(S.sacola).map(([k, q]) => { const [pid, vid] = k.split('|'); return { k, p: m.get(pid), v: vid ? vm.get(vid) : null, q: Math.max(1, Math.min(99, q | 0)) }; })
     .filter((l) => l.p && l.p.tem && (!varsDe(l.p.id).length || (l.v && l.v.tem)));
 }
-function mexer(k, d) { const n = Math.max(0, Math.min(99, (S.sacola[k] || 0) + d)); if (n) S.sacola[k] = n; else delete S.sacola[k]; guarda.set('bm-sacola', S.sacola); contarSacola(); }
+function mexer(k, d) { const a = brindeAgora(); const n = Math.max(0, Math.min(99, (S.sacola[k] || 0) + d)); if (n) S.sacola[k] = n; else delete S.sacola[k]; guarda.set('bm-sacola', S.sacola); contarSacola(); if (d > 0) comemorar(a); }
 function favoritar(pid) { S.favs = S.favs.includes(pid) ? S.favs.filter((x) => x !== pid) : [pid, ...S.favs].slice(0, 200); guarda.set('bm-favs', S.favs); }
 
 // ---------- Desenho ----------
@@ -915,7 +949,7 @@ function avisoPrivacidade() {
     <p class="mu">Seus dados servem apenas para atender seus pedidos e nunca são vendidos.</p>
     <div class="priv-bt"><button class="btn btn-s" data-privacidade>Saiba mais</button><button class="btn btn-p" id="priv-ok">Entendi</button></div></div>`;
   document.body.appendChild(el);
-  document.getElementById('priv-ok').addEventListener('click', () => { guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); fecharAviso(); });
+  document.getElementById('priv-ok').addEventListener('click', () => { guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); fecharAviso(); setTimeout(popupBrindes, 500); });
 }
 function fecharAviso() { const el = document.getElementById('aviso-priv'); if (el) { el.remove(); if (!guarda.get(PRIV, null)) guarda.set(PRIV, { visto: new Date().toISOString().slice(0, 10), medir: false, marketing: false }); } }
 function politica() {
@@ -985,6 +1019,59 @@ function ligarGaleria() {
   document.querySelectorAll('#folha [data-g]').forEach((b) => b.addEventListener('click', () => t.scrollTo({ left: (at() + +b.dataset.g) * t.clientWidth, behavior: 'smooth' })));
 }
 
+// ---------- Brindes (os mesmos do PDV; a loja confere no caixa) ----------
+const IC_GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5zM3 7.5h18V11H3zM12 7.5V21M12 7.5C10.5 4 7 3.5 7 5.6 7 7.5 12 7.5 12 7.5zm0 0c1.5-3.5 5-4 5-1.9 0 1.9-5 1.9-5 1.9z"/></svg>';
+function limparBrindes(br) {
+  return lista(br, 20).map((g) => ({ nome: texto(g && g.name, 80), min: Math.round(Number(g && g.min_total_cents) || 0) / 100,
+    fim: /^\d{4}-\d{2}-\d{2}$/.test(String(g && g.ends_on)) ? g.ends_on : '',
+    lojas: Array.isArray(g && g.units) ? g.units.map((u) => texto(u, 40)).filter(Boolean) : null }))
+    .filter((g) => g.nome && g.min > 0).sort((a, b) => a.min - b.min);
+}
+const brindesLoja = () => (S.brindes || []).filter((g) => !S.loja || !g.lojas || g.lojas.includes(S.loja));
+const lembrete = (g) => /cupom|sorteio/i.test(g.nome);
+const totalSacola = () => linhas().reduce((a, l) => a + preco(l.p) * l.q, 0);
+// mesma regra do PDV: faixas de valor; cupom do sorteio soma com qualquer brinde
+function brindeProgresso(total) {
+  const l = brindesLoja(), fx = l.filter((g) => !lembrete(g)), base = fx.length ? fx : l;
+  const ganhou = base.filter((g) => total >= g.min).pop() || null, prox = base.find((g) => total < g.min) || null;
+  const extras = fx.length ? l.filter((g) => lembrete(g) && total >= g.min) : [];
+  return { ganhou, prox, extras, todos: [...extras, ...(ganhou ? [ganhou] : [])] };
+}
+const brindeAgora = () => brindeProgresso(totalSacola()).todos.map((g) => g.nome);
+const dataBr = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+function popupBrindes() {
+  const l = brindesLoja(); if (!l.length || document.getElementById('aviso-priv') || document.querySelector('.sheet.on')) return;
+  const hoje = new Date().toISOString().slice(0, 10); if (guarda.get('bm-brinde-dia', '') === hoje) return; guarda.set('bm-brinde-dia', hoje);
+  abrirFolha(`<div class="gf-pop">
+    <div class="gf-hero"><span class="gf-ic">${IC_GIFT}</span><span class="k">PRESENTE BELLA MIX</span><h2 id="folha-t">Compre e ganhe<br>um brinde</h2><p>${l.length > 1 ? 'Quanto mais você leva, melhor o presente.' : 'Um mimo especial para você.'}</p></div>
+    <div class="gf-tiers">${l.map((g) => `<div class="gf-t"><span class="v">${brl(g.min).replace(',00', '')}</span><span><b>${esc(g.nome)}</b><small>em compras a partir de ${brl(g.min)}${g.fim ? ' · até ' + dataBr(g.fim) : ''}</small></span></div>`).join('')}</div>
+    <button class="btn btn-p" data-fechar data-aba="inicio">Ver produtos</button>
+    <p class="gf-note">Enquanto durar o estoque da loja. A loja confirma o brinde no pedido.</p></div>`);
+}
+function barraBrinde(tot) {
+  const b = brindeProgresso(tot); if (!b.prox && !b.todos.length) return '';
+  const pct = b.prox ? Math.max(4, Math.min(100, Math.round(tot / b.prox.min * 100))) : 100;
+  return `<div class="gf-bar" role="status"><div class="gf-hd"><span class="gf-ic">${IC_GIFT}</span><span>${b.prox
+      ? `<b>Faltam ${brl(b.prox.min - tot)}</b><small>para ganhar <em class="gf-nm">${esc(b.prox.nome)}</em></small>`
+      : `<b>Brinde garantido!</b><small>A loja confirma no pedido.</small>`}</span></div>
+    <div class="gf-trk" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    ${b.todos.length ? `<div class="gf-got">✓ Você já ganhou: ${b.todos.map((g) => esc(g.nome)).join(' + ')}</div>` : ''}</div>`;
+}
+function comemorar(antes) {
+  const novo = brindeProgresso(totalSacola()).todos.filter((g) => !antes.includes(g.nome)).pop();
+  if (!novo || document.querySelector('.gf-cel')) return;
+  const cs = ['#F48FB8', '#E8689E', '#FFD27A', '#B23A6E', '#fff'];
+  const conf = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${-10 - (i * 13) % 60}px;background:${cs[i % 5]};animation-delay:${(i % 7) * 0.08}s"></i>`).join('');
+  const el = document.createElement('div'); el.className = 'gf-cel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'gf-t');
+  el.innerHTML = `<div class="pn"><div class="gf-conf">${conf}</div><span class="gf-ic">${IC_GIFT}</span><h2 id="gf-t">Você ganhou!</h2><span class="nm">${esc(novo.nome)}</span>
+    <p>O brinde vai junto no seu pedido. A loja confirma na retirada ou na entrega.</p><button class="btn btn-p" type="button">Continuar comprando</button></div>`;
+  const fechar = () => { el.remove(); document.removeEventListener('keydown', esc1); };
+  const esc1 = (e) => { if (e.key === 'Escape') fechar(); };
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('button')) fechar(); });
+  document.addEventListener('keydown', esc1);
+  document.body.appendChild(el); el.querySelector('button').focus();
+}
+
 function verProduto(pid) {
   const p = prodPorId().get(pid); if (!p) return;
   const vs = varsDe(p.id);
@@ -1019,6 +1106,7 @@ function abrirSacola() {
     <div class="lines">${ls.map((l) => `<div class="line"><span class="th">${ph((l.v && l.v.foto) || l.p.foto, '')}</span>
       <div><b>${esc(l.p.nome)}</b><small>${l.v ? esc(l.v.nome) + ' · ' : ''}${brl(preco(l.p))} cada</small></div>
       <div class="qty"><button type="button" data-q="${esc(l.k)}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${esc(l.k)}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('')}</div>
+    ${barraBrinde(tot)}
     <div class="sum"><span>Total</span><b>${brl(tot)}</b></div>
     <form class="form" id="pedido" novalidate>
       <label class="fld">Loja<select class="inp" id="f-loja"><option value="">${lojas.length ? 'Escolha a loja' : 'Nenhuma loja tem todos estes itens on-line agora'}</option>${lojas.map((l) => `<option value="${l.id}" ${l.id === S.loja ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
@@ -1057,13 +1145,13 @@ async function enviarPedido() {
     const r = await fetch(QC + '/rest/v1/rpc/qc_place_order', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_store: lj.id, p_name: g('f-nome'), p_phone: g('f-tel'), p_fulfillment: S.como, p_address: S.como === 'entrega' ? g('f-end') : null,
-        p_notes: g('f-obs') || null, p_items: ls.map((l) => ({ product_id: l.p.id, variant_id: l.v ? l.v.id : null, qty: l.q })), p_consent: true }) });
+        p_notes: [brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: ls.map((l) => ({ product_id: l.p.id, variant_id: l.v ? l.v.id : null, qty: l.q })), p_consent: true }) });
     const j = await r.json().catch(() => null);
     if (!r.ok) { const m = j && typeof j.message === 'string' ? j.message : ''; const k = Object.keys(ERR).find((x) => m.includes(x)); throw new Error(k ? ERR[k] : 'Não foi possível enviar agora. Tente de novo em instantes.'); }
     const num = Number(j && j.number) || 0, itens = lista(j && j.items, 100);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), '',
-      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
+      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`), S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
       `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola);
     abrirFolha(`${cab('Pedido registrado')}<div class="done"><span class="mk"><img src="${esc(S.c.borboleta)}" alt=""></span><h3>Pedido nº ${num}</h3>
@@ -1142,11 +1230,13 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
     qcGet('qc_storefront?select=settings&id=eq.1').catch(() => []),
     qcGet('qc_stock?select=product_id,variant_id,store_id,available&limit=20000').catch(() => []),
     fetch(BELLA + '/rest/v1/rpc/bella_vitrine_fotos_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      .then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch(BELLA + '/rest/v1/rpc/bella_vitrine_brindes_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : [])).catch(() => [])
   ]))
-  .then(([p, v, c, l, sf, es, fx]) => { S.cat = limparCatalogo(p, v, c, l, es); maisFotos(S.cat.P, fx); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
+  .then(([p, v, c, l, sf, es, fx, br]) => { S.cat = limparCatalogo(p, v, c, l, es); maisFotos(S.cat.P, fx); S.brindes = limparBrindes(br); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
-  .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); voltaDoEmail().catch(() => {}); });
+  .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); popupBrindes(); voltaDoEmail().catch(() => {}); });
 </script>
 </body>
 </html>

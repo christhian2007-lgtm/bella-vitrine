@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9xWSQDmyTZasmoaBGsqKrvJE08VY8HKbCtIxq01TvkI='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrVzcz4Nfmy68q8Sr6yvbqTdeFczw7Eh8NokCrELU1w='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -586,14 +586,14 @@ function cartao(p) {
   const vs = varsDe(p.id), q = naSacola(p.id), fav = S.favs.includes(p.id);
   const of = mostraOferta() && p.promo != null;
   const tag = !p.tem ? '<span class="tag out">Esgotado</span>' : of ? '<span class="tag sale">Oferta</span>' : p.destaque === 'lancamento' ? '<span class="tag">Novo</span>' : '';
-  const tons = !vs.length && p.tons;
+  const tons = vs.length <= 1 && p.tons;
   const acao = tons ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : vs.length ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : q ? `${IC.check}${q} na sacola` : `${IC.plus}Adicionar`;
   return `<article class="card${p.tem ? '' : ' out'}">
     <button class="open" data-ver="${p.id}" aria-label="Ver ${esc(p.nome)}"></button>
     <div class="ph">${tag}${ph(p.foto, p.nome)}</div>
     <button class="fav vidro" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? 'Tirar dos' : 'Guardar nos'} favoritos">${IC.heart}</button>
     <div class="tx">${p.marca ? `<span class="br">${esc(p.marca)}</span>` : ''}<h3>${esc(p.nome)}</h3>
-      ${tons ? `<span class="dots">${tons.slice(0, 5).map((t) => `<i style="background:${t.cor}"></i>`).join('')}${tons.length > 5 ? `<small>+${tons.length - 5}</small>` : ''}</span>` : ''}${vs.length ? `<span class="dots">${vs.slice(0, 5).map((v) => `<i style="background:${v.cor}"></i>`).join('')}${vs.length > 5 ? `<small>+${vs.length - 5}</small>` : ''}</span>` : ''}
+      ${tons ? `<span class="dots">${tons.slice(0, 5).map((t) => `<i style="background:${t.cor}"></i>`).join('')}${tons.length > 5 ? `<small>+${tons.length - 5}</small>` : ''}</span>` : ''}${!tons && vs.length ? `<span class="dots">${vs.slice(0, 5).map((v) => `<i style="background:${v.cor}"></i>`).join('')}${vs.length > 5 ? `<small>+${vs.length - 5}</small>` : ''}</span>` : ''}
       <span class="price"><b>${brl(precoCartao(p))}</b>${of ? `<s>${brl(p.preco)}</s>` : ''}</span>
       <button class="add${q && !vs.length ? ' on' : ''}" data-add="${p.id}">${acao}</button>
     </div></article>`;
@@ -1048,7 +1048,7 @@ const cab = (t) => `<div class="hd"><h2 id="folha-t">${t}</h2><button class="x" 
 // Cores dentro do mesmo código (vêm da Central da Loja): nome, cor e foto
 function maisCores(P, ct) {
   if (!ct || typeof ct !== 'object' || Array.isArray(ct)) return;
-  P.forEach((p) => { const a = p.bid && ct[p.bid]; if (!Array.isArray(a) || varsDe(p.id).length) return;
+  P.forEach((p) => { const a = p.bid && ct[p.bid]; if (!Array.isArray(a) || varsDe(p.id).length > 1) return;
     const ts = a.slice(0, 30).map((x) => ({ nome: texto(x && x.name, 40), cor: cor(x && x.hex), foto: typeof (x && x.photo) === 'string' && /^fotos\/produtos\/[0-9a-f-]{36}\.jpg$/.test(x.photo) ? foto(SUPA + x.photo) : '' })).filter((t) => t.nome);
     if (ts.length) p.tons = ts; });
 }
@@ -1190,7 +1190,7 @@ function verProduto(pid) {
         <h3>${esc(p.nome)}</h3>
         <span class="ok-tag${p.tem ? '' : ' no'}">${p.tem ? 'Disponível' : 'Esgotado'}</span>
         <span class="price"><b>${brl(preco(p))}</b>${p.promo != null ? `<s>${brl(p.preco)}</s>` : ''}</span>
-        ${!vs.length && p.tons && p.tem ? `<span class="lbl">Escolha a cor:</span>${p.tons.map((t, i) => { const k = p.id + '||' + i, q = S.sacola[k] || 0, fi = t.foto && p.fotos ? p.fotos.indexOf(t.foto) : -1;
+        ${vs.length <= 1 && p.tons && p.tem && (!vs[0] || vs[0].tem) ? `<span class="lbl">Escolha a cor:</span>${p.tons.map((t, i) => { const k = p.id + '|' + (vs[0] ? vs[0].id : '') + '|' + i, q = S.sacola[k] || 0, fi = t.foto && p.fotos ? p.fotos.indexOf(t.foto) : -1;
           return `<div class="vrow"><button type="button" class="tom" ${fi >= 0 ? `data-tf="${fi}"` : ''} aria-label="Ver a cor ${esc(t.nome)}"><i class="sw" style="background:${t.cor}"></i><span>${esc(t.nome)}</span></button>${q ? `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div>` : `<button class="mini" type="button" data-k="${k}" data-d="1">Adicionar</button>`}</div>`; }).join('')}<small class="note">As cores dividem o mesmo estoque; a loja confirma a cor no pedido.</small>`
         : vs.length ? `<span class="lbl">Escolha a cor:</span>${vs.map((v) => { const k = p.id + '|' + v.id, q = S.sacola[k] || 0;
           return `<div class="vrow${v.tem ? '' : ' off'}"><i class="sw" style="background:${v.cor}"></i><span>${esc(v.nome)}</span>${!v.tem ? '<small class="note">Esgotada</small>' : q ? `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div>` : `<button class="mini" type="button" data-k="${k}" data-d="1">Adicionar</button>`}</div>`; }).join('')}`

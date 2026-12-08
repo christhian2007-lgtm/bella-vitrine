@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oyZrDYVF5H5kztqGxd/OdW5wFlvTz54/m41lRTmcnSc='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9xWSQDmyTZasmoaBGsqKrvJE08VY8HKbCtIxq01TvkI='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -241,7 +241,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 @media (min-width:640px){.krail{grid-auto-columns:38%}}
 .kcard{scroll-snap-align:start;display:grid;text-align:left;background:var(--card);border-radius:var(--r-card);overflow:hidden;box-shadow:0 0 0 1px var(--bd),var(--sh-card)}
 .kph{position:relative;aspect-ratio:1/1;background:var(--bg-top);display:block;overflow:hidden}
-.kph>img{width:100%;height:100%;object-fit:cover}
+.kph>img{width:100%;height:100%;object-fit:contain;background:#fff}
 .kph .tag{position:absolute;left:10px;top:10px}
 .kgift{display:inline-flex;align-items:center;gap:4px}.kgift svg{width:14px;height:14px}
 .kmos{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;gap:2px;background:var(--bd)}
@@ -261,6 +261,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .kli em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--mu)}
 .gi{display:grid;place-items:center;background:var(--grad);color:#fff}.gi svg{width:22px;height:22px}
 .kemb{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-sm);background:var(--pk-soft);cursor:pointer}
+.pd .kfoto img.f{object-fit:contain;background:#fff}
 .kemb input{width:22px;height:22px;flex:none;accent-color:var(--pk-text)}
 .kemb .gi{width:40px;height:40px;border-radius:12px;flex:none}
 .kemb b{display:block;font-size:14.5px}.kemb small{color:var(--pk-tx);font-size:12.5px}
@@ -719,10 +720,6 @@ function render(raw) {
         <div class="sec-h"><div><span class="kick">Destaques de preço</span><h2>Ofertas da semana</h2></div></div>
         <div class="grid" id="g-ofertas"></div>
       </div>
-      <div class="sec" id="sec-kits" hidden>
-        <div class="sec-h"><div><span class="kick">Para presentear</span><h2>Kits prontos</h2></div></div>
-        <div class="krail" id="krail"></div>
-      </div>
       <div class="sec" id="sec-videos" hidden>
         <div class="sec-h"><div><span class="kick">Bella em vídeo</span><h2>Descubra cada detalhe</h2></div></div>
         <div class="vrail" id="vrail"></div>
@@ -730,6 +727,10 @@ function render(raw) {
       <div class="sec" id="todos" style="scroll-margin-top:130px">
         <div class="sec-h"><div><span class="kick">Encontre seus favoritos</span><h2 id="t-todos">Todos os produtos</h2></div><span class="ct" id="n-todos"></span></div>
         <div class="grid" id="g-inicio"></div>
+      </div>
+      <div class="sec" id="sec-kits" hidden>
+        <div class="sec-h"><div><span class="kick">Para presentear</span><h2>Kits prontos</h2></div></div>
+        <div class="krail" id="krail"></div>
       </div>
     </section>
 
@@ -1149,7 +1150,7 @@ function abrirKit(id) {
     const lojas = kitLojas(k), ok = lojas.length > 0;
     abrirFolha(`${cab('Kit para presentear')}
       <div class="pd">
-        <div class="ph">${k.foto ? `<img class="f" src="${esc(k.foto)}" alt="${esc(k.nome)}">` : `<span class="kmos big">${k.linhas.slice(0, 4).map((l) => ph((l.v && l.v.foto) || l.p.foto, '')).join('')}</span>`}</div>
+        <div class="ph kfoto">${k.foto ? `<img class="f" src="${esc(k.foto)}" alt="${esc(k.nome)}">` : `<span class="kmos big">${k.linhas.slice(0, 4).map((l) => ph((l.v && l.v.foto) || l.p.foto, '')).join('')}</span>`}</div>
         <h3>${esc(k.nome)}</h3>
         <span class="ok-tag${ok ? '' : ' no'}">${ok ? (lojas.length === S.cat.L.filter((l) => l.ok).length ? 'Disponível' : 'Disponível em ' + lojas.map((x) => esc((S.cat.L.find((l) => l.id === x) || {}).nome || '')).join(', ')) : 'Esgotado no momento'}</span>
         ${k.desc ? `<p class="ds">${esc(k.desc)}</p>` : ''}

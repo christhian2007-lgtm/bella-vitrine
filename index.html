@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uwSoRS3z12DryZCgdnWGMw9kzZV2LIHMrk6iiF3VjlY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GrWcSd/P/vBX71kkNR6XMMqdhrI6dSZb5STG621rYFY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -297,6 +297,7 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 .reel .hint{position:absolute;z-index:4;inset:0;display:grid;place-items:center;text-align:center;background:rgba(0,0,0,.55);padding:30px}
 .reel .hint[hidden]{display:none}
 .reel .hint b{display:block;font-size:20px;margin:10px 0 6px}
+.reel .prod.mais .mt{display:block;font-size:13px;margin-bottom:8px}.reel .prod.mais .lst{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.reel .pv{flex:0 0 auto;display:flex;align-items:center;gap:8px;max-width:230px;padding:6px 10px 6px 6px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;text-align:left}.reel .pv .th{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden}.reel .pv b{display:block;font-size:12px;line-height:1.2;max-height:2.4em;overflow:hidden}.reel .pv em{font-style:normal;font-size:12px;opacity:.9}
 .reel .hint p{font-size:14px;opacity:.9;max-width:260px}
 .reel .hint .i{width:40px;height:40px;margin:0 auto}
 
@@ -400,7 +401,8 @@ const seguro = (s) => /^[a-z0-9:/._%-]+$/i.test(s) && !s.includes('..');
 const foto = (v) => { const s = texto(v, 300); return (s.startsWith(SUPA + 'fotos/') && seguro(s)) || /^assets\/[a-z0-9._-]+\.(png|jpg|webp)$/i.test(s) ? s : ''; };
 const midia = (v) => { const s = texto(v, 300); return ((s.startsWith(SUPA) || s.startsWith(QC_PUB)) && seguro(s)) || /^assets\/[a-z0-9._-]+\.(mp4|webm|jpg|png|webp)$/i.test(s) ? s : ''; };
 const qcFoto = (p) => (typeof p !== 'string' || !/^[a-z0-9/_.-]{3,200}$/.test(p) || p.includes('..') ? '' : /^bella\/fotos\/produtos\/[0-9a-f-]{36}\.jpg$/.test(p) ? SUPA + p.slice(6) : p.startsWith('bella/') ? '' : QC_PUB + 'produtos/' + p);
-const qcVideo = (p) => (typeof p === 'string' && /^bella\/videos\/produtos\/[0-9a-f-]{36}\.mp4$/.test(p) ? SUPA + p.slice(6) : '');
+// vídeos ficam no servidor do Bella Anjo (Cloudflare R2); os antigos ele redireciona sozinho
+const qcVideo = (p) => (typeof p === 'string' && /^bella\/videos\/produtos\/[0-9a-f-]{36}\.mp4$/.test(p) ? 'https://bella-anjo.christhian-2007.workers.dev/api/vitrine/' + p.slice(6) : '');
 const whats = (v) => { const d = String(v == null ? '' : v).replace(/\D/g, ''); return /^55\d{10,11}$/.test(d) ? d : ''; };
 const insta = (v) => { const s = texto(v, 30).replace(/^@/, '').toLowerCase(); return /^[a-z0-9._]{1,30}$/.test(s) ? s : ''; };
 const lista = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
@@ -534,8 +536,13 @@ function grade(lista0, vazioHtml) { return S.carregou ? (lista0.length ? lista0.
 // Produto da Central da Loja só pode ser pedido na loja que ainda tem cota on-line (o servidor confere de novo).
 const lojaTem = (l, loja) => !S.cat.Dp.has(l.p.id) || S.cat.D.has(`${l.p.id}|${l.v ? l.v.id : ''}|${loja}`);
 function todosVideos() {
-  const doCatalogo = S.cat.P.filter((p) => p.video && p.tem).sort((a, b) => a.ordem - b.ordem)
-    .map((p) => ({ url: p.video, capa: p.videoCapa || p.foto, produto: p.id, titulo: p.videoTitulo }));
+  // um vídeo pode mostrar vários produtos: aparece uma vez, com a lista dos produtos dele
+  const porUrl = new Map();
+  S.cat.P.filter((p) => p.video && p.tem).sort((a, b) => a.ordem - b.ordem).forEach((p) => {
+    const v = porUrl.get(p.video);
+    if (v) v.produtos.push(p.id); else porUrl.set(p.video, { url: p.video, capa: p.videoCapa || p.foto, produto: p.id, produtos: [p.id], titulo: p.videoTitulo });
+  });
+  const doCatalogo = [...porUrl.values()];
   return [...doCatalogo, ...S.c.videos].slice(0, 20);
 }
 
@@ -1058,7 +1065,8 @@ function mostrarVideo() {
       <button id="r-share" aria-label="Compartilhar"><span class="cb vidro">${IC.share}</span>Enviar</button>
       <a href="https://wa.me/${S.c.atendimento}?text=${encodeURIComponent('Olá, Bella Mix! Vi o vídeo' + (p ? ' do ' + p.nome : '') + ' no site.')}" ${ext} style="display:grid;justify-items:center;gap:4px;font-size:11px;font-weight:600"><span class="cb vidro">${IC.wa}</span>Zap</a>
     </div>
-    ${p ? `<div class="prod vidro"><div class="r1"><span class="th">${ph(p.foto, '')}</span><span><b>${esc(p.nome)}</b><em>${brl(preco(p))}</em></span></div>
+    ${(v.produtos || []).length > 1 ? `<div class="prod vidro mais"><b class="mt">Produtos deste vídeo</b><div class="lst">${v.produtos.map((id) => prodPorId().get(id)).filter(Boolean).map((x) => `<button class="pv" data-pv="${esc(x.id)}"><span class="th">${ph(x.foto, '')}</span><span><b>${esc(x.nome)}</b><em>${brl(preco(x))}</em></span></button>`).join('')}</div></div>`
+    : p ? `<div class="prod vidro"><div class="r1"><span class="th">${ph(p.foto, '')}</span><span><b>${esc(p.nome)}</b><em>${brl(preco(p))}</em></span></div>
       <button class="btn" id="r-add">${IC.bag}${varsDe(p.id).length ? 'Escolher cor' : 'Adicionar à sacola'}</button></div>` : ''}
     <div class="hint" id="r-dica" ${viu ? 'hidden' : ''}><div>${IC.hand}<b>Toque para navegar</b><p>Toque no lado direito para o próximo vídeo e no esquerdo para voltar.</p><p style="margin-top:14px;opacity:.75">Toque para começar</p></div></div>`;
   const vid = el.querySelector('video');
@@ -1076,6 +1084,7 @@ function mostrarVideo() {
   document.getElementById('r-prox').addEventListener('click', () => proximo(1));
   document.getElementById('r-share').addEventListener('click', () => { const d = { title: S.c.nome, url: 'https://bellamix10.com.br/' }; (navigator.share ? navigator.share(d) : navigator.clipboard.writeText(d.url)).catch(() => {}); });
   const fb = document.getElementById('r-fav'); if (fb) fb.addEventListener('click', () => { favoritar(p.id); fb.firstChild.setAttribute('aria-pressed', String(S.favs.includes(p.id))); });
+  el.querySelectorAll('[data-pv]').forEach((b) => b.addEventListener('click', () => { fecharVideo(); verProduto(b.dataset.pv); }));
   const ad = document.getElementById('r-add'); if (ad) ad.addEventListener('click', () => { if (varsDe(p.id).length) { fecharVideo(); verProduto(p.id); } else { mexer(p.id, 1); ad.innerHTML = `${IC.check}Na sacola (${S.sacola[p.id]})`; } });
 }
 function proximo(d) { const n = R.i + d; if (n < 0) { R.i = 0; return mostrarVideo(); } if (n >= (R.lista || []).length) return fecharVideo(); R.i = n; mostrarVideo(); }

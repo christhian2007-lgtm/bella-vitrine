@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sdo4A9hkht9nUEs9WMTlU7IwpaJQgJTUqw1P9QnXvBY='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oyZrDYVF5H5kztqGxd/OdW5wFlvTz54/m41lRTmcnSc='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -308,6 +308,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .vrow i.sw{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .vrow span{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vrow.off span{color:var(--mu);text-decoration:line-through}
+.vrow .tom{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit}
 .vrow .mini{height:40px;padding:0 14px;border-radius:12px;font-size:13.5px;font-weight:600;background:var(--grad);color:#fff}
 .qty{display:flex;align-items:center;gap:2px;height:40px;padding:0 4px;border-radius:12px;background:var(--pk-soft)}
 .qty button{width:32px;height:32px;border-radius:10px;color:var(--pk-tx);font-size:18px;font-weight:700}
@@ -572,7 +573,7 @@ const precoCartao = (p) => (mostraOferta() ? preco(p) : p.preco);
 const naSacola = (pid) => Object.entries(S.sacola).filter(([k]) => k.split('|')[0] === pid).reduce((n, [, q]) => n + q, 0);
 function linhas() {
   const m = prodPorId(), vm = new Map(S.cat.V.map((v) => [v.id, v]));
-  return Object.entries(S.sacola).map(([k, q]) => { const [pid, vid] = k.split('|'); return { k, p: m.get(pid), v: vid ? vm.get(vid) : null, q: Math.max(1, Math.min(99, q | 0)) }; })
+  return Object.entries(S.sacola).map(([k, q]) => { const [pid, vid, ti] = k.split('|'); const pp = m.get(pid); return { k, p: pp, v: vid ? vm.get(vid) : null, tom: ti !== undefined && pp && pp.tons ? pp.tons[+ti] || null : null, q: Math.max(1, Math.min(99, q | 0)) }; })
     .filter((l) => l.p && l.p.tem && (!varsDe(l.p.id).length || (l.v && l.v.tem)));
 }
 function mexer(k, d) { const a = brindeAgora(); const n = Math.max(0, Math.min(99, (S.sacola[k] || 0) + d)); if (n) S.sacola[k] = n; else delete S.sacola[k]; guarda.set('bm-sacola', S.sacola); contarSacola(); if (d > 0) comemorar(a); }
@@ -584,13 +585,14 @@ function cartao(p) {
   const vs = varsDe(p.id), q = naSacola(p.id), fav = S.favs.includes(p.id);
   const of = mostraOferta() && p.promo != null;
   const tag = !p.tem ? '<span class="tag out">Esgotado</span>' : of ? '<span class="tag sale">Oferta</span>' : p.destaque === 'lancamento' ? '<span class="tag">Novo</span>' : '';
-  const acao = vs.length ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : q ? `${IC.check}${q} na sacola` : `${IC.plus}Adicionar`;
+  const tons = !vs.length && p.tons;
+  const acao = tons ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : vs.length ? `${IC.plus}${q ? `Cores (${q} na sacola)` : 'Escolher cor'}` : q ? `${IC.check}${q} na sacola` : `${IC.plus}Adicionar`;
   return `<article class="card${p.tem ? '' : ' out'}">
     <button class="open" data-ver="${p.id}" aria-label="Ver ${esc(p.nome)}"></button>
     <div class="ph">${tag}${ph(p.foto, p.nome)}</div>
     <button class="fav vidro" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? 'Tirar dos' : 'Guardar nos'} favoritos">${IC.heart}</button>
     <div class="tx">${p.marca ? `<span class="br">${esc(p.marca)}</span>` : ''}<h3>${esc(p.nome)}</h3>
-      ${vs.length ? `<span class="dots">${vs.slice(0, 5).map((v) => `<i style="background:${v.cor}"></i>`).join('')}${vs.length > 5 ? `<small>+${vs.length - 5}</small>` : ''}</span>` : ''}
+      ${tons ? `<span class="dots">${tons.slice(0, 5).map((t) => `<i style="background:${t.cor}"></i>`).join('')}${tons.length > 5 ? `<small>+${tons.length - 5}</small>` : ''}</span>` : ''}${vs.length ? `<span class="dots">${vs.slice(0, 5).map((v) => `<i style="background:${v.cor}"></i>`).join('')}${vs.length > 5 ? `<small>+${vs.length - 5}</small>` : ''}</span>` : ''}
       <span class="price"><b>${brl(precoCartao(p))}</b>${of ? `<s>${brl(p.preco)}</s>` : ''}</span>
       <button class="add${q && !vs.length ? ' on' : ''}" data-add="${p.id}">${acao}</button>
     </div></article>`;
@@ -966,7 +968,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.aba) { e.preventDefault(); S.aba = t.dataset.aba; if (S.aba !== 'buscar') S.busca = ''; if (S.aba === 'perfil' && A.s && !A.perfil) carregarPerfil().then(desenhar, desenhar); desenhar(); window.scrollTo({ top: 0 }); if (S.aba === 'buscar') setTimeout(() => { const b = document.getElementById('busca'); if (b) { b.value = S.busca; b.focus(); } }, 50); return; }
   if (t.hasAttribute('data-sacola')) return abrirSacola();
   if (t.dataset.fav) { favoritar(t.dataset.fav); return desenhar(); }
-  if (t.dataset.add) { const p = prodPorId().get(t.dataset.add); if (!p) return; if (varsDe(p.id).length) verProduto(p.id); else { mexer(p.id, 1); desenhar(); } return; }
+  if (t.dataset.add) { const p = prodPorId().get(t.dataset.add); if (!p) return; if (varsDe(p.id).length || p.tons) verProduto(p.id); else { mexer(p.id, 1); desenhar(); } return; }
   if (t.dataset.ver) return verProduto(t.dataset.ver);
   if (t.classList.contains('chip')) { S.filtro = t.dataset.f || ''; desenhar(); const g = document.getElementById('todos'); if (g && S.aba === 'inicio' && S.filtro) g.scrollIntoView({ behavior: 'smooth' }); return; }
   if (t.dataset.video) return abrirVideo(+t.dataset.video);
@@ -1042,6 +1044,13 @@ function fecharFolha() {
 }
 const cab = (t) => `<div class="hd"><h2 id="folha-t">${t}</h2><button class="x" data-fechar aria-label="Fechar">${IC.close}</button></div>`;
 
+// Cores dentro do mesmo código (vêm da Central da Loja): nome, cor e foto
+function maisCores(P, ct) {
+  if (!ct || typeof ct !== 'object' || Array.isArray(ct)) return;
+  P.forEach((p) => { const a = p.bid && ct[p.bid]; if (!Array.isArray(a) || varsDe(p.id).length) return;
+    const ts = a.slice(0, 30).map((x) => ({ nome: texto(x && x.name, 40), cor: cor(x && x.hex), foto: typeof (x && x.photo) === 'string' && /^fotos\/produtos\/[0-9a-f-]{36}\.jpg$/.test(x.photo) ? foto(SUPA + x.photo) : '' })).filter((t) => t.nome);
+    if (ts.length) p.tons = ts; });
+}
 // Fotos extras do produto (vêm da Central da Loja): só caminhos das nossas fotos públicas
 function maisFotos(P, fx) {
   if (!fx || typeof fx !== 'object' || Array.isArray(fx)) return;
@@ -1180,7 +1189,9 @@ function verProduto(pid) {
         <h3>${esc(p.nome)}</h3>
         <span class="ok-tag${p.tem ? '' : ' no'}">${p.tem ? 'Disponível' : 'Esgotado'}</span>
         <span class="price"><b>${brl(preco(p))}</b>${p.promo != null ? `<s>${brl(p.preco)}</s>` : ''}</span>
-        ${vs.length ? `<span class="lbl">Escolha a cor:</span>${vs.map((v) => { const k = p.id + '|' + v.id, q = S.sacola[k] || 0;
+        ${!vs.length && p.tons && p.tem ? `<span class="lbl">Escolha a cor:</span>${p.tons.map((t, i) => { const k = p.id + '||' + i, q = S.sacola[k] || 0, fi = t.foto && p.fotos ? p.fotos.indexOf(t.foto) : -1;
+          return `<div class="vrow"><button type="button" class="tom" ${fi >= 0 ? `data-tf="${fi}"` : ''} aria-label="Ver a cor ${esc(t.nome)}"><i class="sw" style="background:${t.cor}"></i><span>${esc(t.nome)}</span></button>${q ? `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div>` : `<button class="mini" type="button" data-k="${k}" data-d="1">Adicionar</button>`}</div>`; }).join('')}<small class="note">As cores dividem o mesmo estoque; a loja confirma a cor no pedido.</small>`
+        : vs.length ? `<span class="lbl">Escolha a cor:</span>${vs.map((v) => { const k = p.id + '|' + v.id, q = S.sacola[k] || 0;
           return `<div class="vrow${v.tem ? '' : ' off'}"><i class="sw" style="background:${v.cor}"></i><span>${esc(v.nome)}</span>${!v.tem ? '<small class="note">Esgotada</small>' : q ? `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div>` : `<button class="mini" type="button" data-k="${k}" data-d="1">Adicionar</button>`}</div>`; }).join('')}`
           : p.tem ? (S.sacola[p.id] ? `<div class="vrow"><span>Na sacola</span><div class="qty"><button type="button" data-k="${p.id}" data-d="-1" aria-label="Diminuir">−</button><span>${S.sacola[p.id]}</span><button type="button" data-k="${p.id}" data-d="1" aria-label="Aumentar">+</button></div></div>` : `<button class="btn btn-p" data-k="${p.id}" data-d="1">${IC.bag}Adicionar à sacola</button>`) : ''}
         ${p.desc ? `<p class="ds">${esc(p.desc)}</p>` : ''}
@@ -1188,9 +1199,14 @@ function verProduto(pid) {
       </div>`);
     document.querySelectorAll('#folha [data-k]').forEach((b) => b.addEventListener('click', () => { mexer(b.dataset.k, +b.dataset.d); desenhar1(); }));
     ligarGaleria();
+    document.querySelectorAll('#folha [data-tf]').forEach((b) => b.addEventListener('click', () => { const t = document.querySelector('#folha .trilho'); if (t) t.scrollTo({ left: +b.dataset.tf * t.clientWidth, behavior: 'smooth' }); }));
   };
   desenhar1();
 }
+
+// o mesmo produto em cores diferentes vai como um item só (a cor segue na observação)
+function juntarItens(ls) { const m = new Map(); ls.forEach((l) => { const k = l.p.id + '|' + (l.v ? l.v.id : ''); const x = m.get(k); if (x) x.qty += l.q; else m.set(k, { product_id: l.p.id, variant_id: l.v ? l.v.id : null, qty: l.q }); }); return [...m.values()]; }
+const coresTxt = (ls) => { const t = ls.filter((l) => l.tom).map((l) => `${l.p.nome} cor ${l.tom.nome} ×${l.q}`); return t.length ? 'Cores: ' + t.join(', ') : ''; };
 
 function abrirSacola() {
   const ls = linhas(), lojas = S.cat.L.filter((l) => l.ok && ls.every((x) => lojaTem(x, l.id)));
@@ -1201,8 +1217,8 @@ function abrirSacola() {
   const tot = ls.reduce((a, l) => a + preco(l.p) * l.q, 0), dados = guarda.get('bm-dados', {}) || {};
   abrirFolha(`${cab('Sua sacola')}
     ${!ls.length ? `${vazio('Sua sacola está vazia', 'Escolha algo lindo na vitrine.', '<button class="btn btn-p" style="width:auto" data-fechar data-aba="inicio">Ver produtos</button>')}` : `
-    <div class="lines">${ls.map((l) => `<div class="line"><span class="th">${ph((l.v && l.v.foto) || l.p.foto, '')}</span>
-      <div><b>${esc(l.p.nome)}</b><small>${l.v ? esc(l.v.nome) + ' · ' : ''}${brl(preco(l.p))} cada</small></div>
+    <div class="lines">${ls.map((l) => `<div class="line"><span class="th">${ph((l.tom && l.tom.foto) || (l.v && l.v.foto) || l.p.foto, '')}</span>
+      <div><b>${esc(l.p.nome)}</b><small>${l.v ? esc(l.v.nome) + ' · ' : ''}${l.tom ? 'Cor ' + esc(l.tom.nome) + ' · ' : ''}${brl(preco(l.p))} cada</small></div>
       <div class="qty"><button type="button" data-q="${esc(l.k)}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${esc(l.k)}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('')}</div>
     ${barraBrinde(tot)}
     <div class="sum"><span>Total</span><b>${brl(tot)}</b></div>
@@ -1243,12 +1259,12 @@ async function enviarPedido() {
     const r = await fetch(QC + '/rest/v1/rpc/qc_place_order', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_store: lj.id, p_name: g('f-nome'), p_phone: g('f-tel'), p_fulfillment: S.como, p_address: S.como === 'entrega' ? g('f-end') : null,
-        p_notes: [kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: ls.map((l) => ({ product_id: l.p.id, variant_id: l.v ? l.v.id : null, qty: l.q })), p_consent: true }) });
+        p_notes: [coresTxt(ls), kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: juntarItens(ls), p_consent: true }) });
     const j = await r.json().catch(() => null);
     if (!r.ok) { const m = j && typeof j.message === 'string' ? j.message : ''; const k = Object.keys(ERR).find((x) => m.includes(x)); throw new Error(k ? ERR[k] : 'Não foi possível enviar agora. Tente de novo em instantes.'); }
     const num = Number(j && j.number) || 0, itens = lista(j && j.items, 100);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
-      ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), '',
+      ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
       `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`), S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
       `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola);
@@ -1331,10 +1347,12 @@ pegar(PUBLICADO + '?v=' + Math.floor(Date.now() / 30000))
       .then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     fetch(BELLA + '/rest/v1/rpc/bella_vitrine_brindes_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch(BELLA + '/rest/v1/rpc/bella_vitrine_cores_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     fetch(BELLA + '/rest/v1/rpc/bella_vitrine_kits_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : [])).catch(() => [])
   ]))
-  .then(([p, v, c, l, sf, es, fx, br, kt]) => { S.cat = limparCatalogo(p, v, c, l, es); maisFotos(S.cat.P, fx); S.brindes = limparBrindes(br); S.kits = limparKits(kt); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
+  .then(([p, v, c, l, sf, es, fx, br, ct, kt]) => { S.cat = limparCatalogo(p, v, c, l, es); maisFotos(S.cat.P, fx); maisCores(S.cat.P, ct); S.brindes = limparBrindes(br); S.kits = limparKits(kt); S.paginas = limparPaginas(Array.isArray(sf) && sf[0] ? sf[0].settings : null); })
   .catch(() => { /* sem catálogo: a vitrine continua funcionando */ })
   .then(() => { S.carregou = true; desenhar(); avisoPrivacidade(); popupBrindes(); voltaDoEmail().catch(() => {}); });
 </script>

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VxkQNB7jjRNT2YoWePNZwgGyM1Ja7c9N53ovvmtLqbU='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iq7IUc4qG9XoMf3m4bw9opZgPLDJI5ZuOwBU0d0Zyas='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -345,6 +345,8 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 .mp-passos li.feito::before,.mp-passos li.agora::before{background:var(--pk)}
 .mp-passos i{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #F1E2E8;position:relative;z-index:1}
 .mp-passos li.feito i{background:var(--pk);border-color:var(--pk)}.mp-passos li.agora i{border-color:var(--pk);box-shadow:0 0 0 4px var(--pk-soft)}.mp-passos li.agora{color:var(--pk-tx);font-weight:700}
+.mp-it{color:var(--tx,#2B1A22)!important}.mp-gift{display:flex;align-items:center;gap:8px;background:var(--pk-soft);color:var(--pk-tx);border-radius:12px;padding:8px 10px;font-size:13px}.mp-gift svg{width:18px;height:18px;flex:0 0 auto}
+.gf-conta{display:grid;gap:8px;margin-top:10px;font-size:13px;color:var(--pk-tx);font-weight:600}.gf-conta .btn{min-height:44px}
 .done{text-align:center;display:grid;gap:12px;justify-items:center;padding:8px 0}
 .done .mk{width:80px;height:80px;border-radius:999px;background:var(--grad);display:grid;place-items:center}
 .done .mk img{width:58%}
@@ -602,7 +604,7 @@ function ajustarSacola() { let mudou = false; const vistos = {};
     if (fica !== q) { mudou = true; if (fica) S.sacola[k] = fica; else delete S.sacola[k]; } vistos[g] = ja + fica; }
   if (mudou) { guarda.set('bm-sacola', S.sacola); contarSacola(); } return mudou; }
 function mexer(k, d) { if (d > 0) { const g = grupo(k), lim = limite(g); if (usado(g) + d > lim) { avisoQtd(msgLim(lim)); return; } }
-  const a = brindeAgora(); const n = Math.max(0, Math.min(99, (S.sacola[k] || 0) + d)); if (n) S.sacola[k] = n; else delete S.sacola[k]; guarda.set('bm-sacola', S.sacola); contarSacola(); if (d > 0) comemorar(a); }
+  const a = brindesGanhos(); const n = Math.max(0, Math.min(99, (S.sacola[k] || 0) + d)); if (n) S.sacola[k] = n; else delete S.sacola[k]; guarda.set('bm-sacola', S.sacola); contarSacola(); if (d > 0) comemorar(a); }
 function favoritar(pid) { S.favs = S.favs.includes(pid) ? S.favs.filter((x) => x !== pid) : [pid, ...S.favs].slice(0, 200); guarda.set('bm-favs', S.favs); }
 
 // ---------- Desenho ----------
@@ -869,9 +871,14 @@ const PASSOS = [['novo', 'Recebido'], ['separacao', 'Separando'], ['embalagem', 
 async function carregarMeusPedidos() {
   const el = document.getElementById('meus-ped'); if (!el) return;
   const mp = (guarda.get('bm-pedidos', []) || []).map((x) => x && uuid(x.id)).filter(Boolean).slice(0, 20);
-  if (!mp.length) { el.innerHTML = ''; return; }
-  let ls = [];
-  try { const r = await fetch(QC + '/rest/v1/rpc/qc_order_track', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ids: mp }) }); ls = r.ok ? lista(await r.json(), 20) : []; } catch (e) { return; }
+  let ls = [], daConta = [];
+  const tk = await tokenValido().catch(() => '');
+  if (tk) try { const r = await fetch(QC + '/rest/v1/rpc/qc_my_orders', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: { apikey: QC_KEY, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: '{}' }); daConta = r.ok ? lista(await r.json(), 30) : []; } catch (e) { /* segue com os do aparelho */ }
+  const ids = new Set(daConta.map((o) => o.id)), fora = mp.filter((id) => !ids.has(id));
+  if (!fora.length && !daConta.length) { el.innerHTML = A.s ? `<div class="sec"><div class="sec-h"><div><span class="kick">Acompanhe em tempo real</span><h2>Meus pedidos</h2></div></div>${vazio('Nenhum pedido ainda', 'Os pedidos feitos com a sua conta aparecem aqui, com a etapa de cada um.', '<button class="btn btn-p" style="width:auto" data-aba="inicio">Ver produtos</button>')}</div>` : ''; return; }
+  if (!fora.length) { ls = daConta; } else {
+  try { const r = await fetch(QC + '/rest/v1/rpc/qc_order_track', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ids: fora }) }); ls = r.ok ? lista(await r.json(), 20) : []; } catch (e) { if (!daConta.length) return; }
+  ls = [...daConta, ...ls.filter((o) => !ids.has(o.id))].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); }
   if (!document.getElementById('meus-ped')) return;
   el.innerHTML = !ls.length ? '' : `<div class="sec"><div class="sec-h"><div><span class="kick">Acompanhe em tempo real</span><h2>Meus pedidos</h2></div></div><div class="mped">${ls.map((o) => {
     const st = texto(o.stage, 20), ent = o.fulfillment === 'entrega', canc = st === 'cancelado';
@@ -879,10 +886,12 @@ async function carregarMeusPedidos() {
     const idx = Math.max(0, passos.findIndex(([k]) => k === (st === 'saiu' ? 'pronto' : st)));
     return `<div class="mp-card"><div class="mp-l1"><b>Pedido nº ${Number(o.number) || ''}</b><span class="mp-st ${canc ? 'canc' : idx >= 3 ? 'ok' : ''}">${canc ? 'Cancelado' : esc(passos[idx][1])}</span></div>
       <small>${esc(texto(o.store, 80))} · ${brl(Number(o.subtotal) || 0)} · ${new Date(o.created_at).toLocaleDateString('pt-BR')}</small>
+      ${Array.isArray(o.items) && o.items.length ? `<small class="mp-it">${o.items.slice(0, 6).map((i) => `${Number(i.qty) || 1}× ${esc(texto(i.name, 120))}`).join(' · ')}${o.items.length > 6 ? ' …' : ''}</small>` : ''}
+      ${o.gift ? `<span class="mp-gift">${IC_GIFT}<span>Brinde: <b>${esc(texto(o.gift, 120))}</b>${canc ? '' : idx >= 3 ? ' · retire junto com o pedido' : ' · a loja separa junto'}</span></span>` : ''}
       ${canc ? '' : `<ol class="mp-passos">${passos.map(([, t], i) => `<li class="${i < idx ? 'feito' : i === idx ? 'agora' : ''}"><i></i><span>${esc(t)}</span></li>`).join('')}</ol>`}</div>`; }).join('')}</div></div>`;
 }
 setInterval(() => { if (document.visibilityState === 'visible' && S.aba === 'perfil') carregarMeusPedidos(); }, 20000);
-document.addEventListener('click', (e) => { if (e.target.closest('[data-acomp]')) { fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); } });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-ir-conta]')) { const c = document.querySelector('.gf-cel'); if (c) c.remove(); fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); return; } if (e.target.closest('[data-acomp]')) { fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); } });
 
 function desenharConta() {
   const el = document.getElementById('conta'); if (!el) return;
@@ -1134,7 +1143,9 @@ function brindeProgresso(total) {
   const extras = fx.length ? l.filter((g) => lembrete(g) && total >= g.min) : [];
   return { ganhou, prox, extras, todos: [...extras, ...(ganhou ? [ganhou] : [])] };
 }
-const brindeAgora = () => brindeProgresso(totalSacola()).todos.map((g) => g.nome);
+const brindesGanhos = () => brindeProgresso(totalSacola()).todos.map((g) => g.nome);
+// Brinde só para quem está com login na conta Bella Mix (o servidor também tira o brinde de pedido sem conta)
+const brindeAgora = () => (A.s ? brindesGanhos() : []);
 const dataBr = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
 function popupBrindes() {
   const l = brindesLoja(); if (!l.length || document.getElementById('aviso-priv') || document.querySelector('.sheet.on')) return;
@@ -1143,16 +1154,17 @@ function popupBrindes() {
     <div class="gf-hero"><span class="gf-ic">${IC_GIFT}</span><span class="k">PRESENTE BELLA MIX</span><h2 id="folha-t">Compre e ganhe<br>um brinde</h2><p>${l.length > 1 ? 'Quanto mais você leva, melhor o presente.' : 'Um mimo especial para você.'}</p></div>
     <div class="gf-tiers">${l.map((g) => `<div class="gf-t"><span class="v">${brl(g.min).replace(',00', '')}</span><span><b>${esc(g.nome)}</b><small>em compras a partir de ${brl(g.min)}${g.fim ? ' · até ' + dataBr(g.fim) : ''}</small></span></div>`).join('')}</div>
     <button class="btn btn-p" data-fechar data-aba="inicio">Ver produtos</button>
-    <p class="gf-note">Enquanto durar o estoque da loja. A loja confirma o brinde no pedido.</p></div>`);
+    <p class="gf-note">Exclusivo para clientes com conta no site. Enquanto durar o estoque da loja; a loja confirma o brinde no pedido.</p></div>`);
 }
 function barraBrinde(tot) {
   const b = brindeProgresso(tot); if (!b.prox && !b.todos.length) return '';
   const pct = b.prox ? Math.max(4, Math.min(100, Math.round(tot / b.prox.min * 100))) : 100;
   return `<div class="gf-bar" role="status"><div class="gf-hd"><span class="gf-ic">${IC_GIFT}</span><span>${b.prox
       ? `<b>Faltam ${brl(b.prox.min - tot)}</b><small>para ganhar <em class="gf-nm">${esc(b.prox.nome)}</em></small>`
-      : `<b>Brinde garantido!</b><small>A loja confirma no pedido.</small>`}</span></div>
+      : A.s ? `<b>Brinde garantido!</b><small>A loja confirma no pedido.</small>` : `<b>Brinde liberado!</b><small>Entre na sua conta para garantir.</small>`}</span></div>
     <div class="gf-trk" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    ${b.todos.length ? `<div class="gf-got">✓ Você já ganhou: ${b.todos.map((g) => esc(g.nome)).join(' + ')}</div>` : ''}</div>`;
+    ${b.todos.length && A.s ? `<div class="gf-got">✓ Você já ganhou: ${b.todos.map((g) => esc(g.nome)).join(' + ')}</div>` : ''}
+    ${!A.s ? `<div class="gf-conta"><span>Brinde exclusivo para clientes com conta.</span><button type="button" class="btn btn-s" data-ir-conta>Entrar ou criar conta</button></div>` : ''}</div>`;
 }
 function comemorar(antes) {
   const novo = brindeProgresso(totalSacola()).todos.filter((g) => !antes.includes(g.nome)).pop();
@@ -1161,7 +1173,8 @@ function comemorar(antes) {
   const conf = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${-10 - (i * 13) % 60}px;background:${cs[i % 5]};animation-delay:${(i % 7) * 0.08}s"></i>`).join('');
   const el = document.createElement('div'); el.className = 'gf-cel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'gf-t');
   el.innerHTML = `<div class="pn"><div class="gf-conf">${conf}</div><span class="gf-ic">${IC_GIFT}</span><h2 id="gf-t">Você ganhou!</h2><span class="nm">${esc(novo.nome)}</span>
-    <p>O brinde vai junto no seu pedido. A loja confirma na retirada ou na entrega.</p><button class="btn btn-p" type="button">Continuar comprando</button></div>`;
+    ${A.s ? '<p>O brinde vai junto no seu pedido. A loja confirma na retirada ou na entrega.</p><button class="btn btn-p" type="button">Continuar comprando</button>'
+      : '<p>Para garantir o brinde, entre na sua conta Bella Mix ou crie uma agora. É rapidinho.</p><button class="btn btn-p" type="button" data-ir-conta>Entrar ou criar conta</button><button class="btn btn-s" type="button">Depois</button>'}</div>`;
   const fechar = () => { el.remove(); document.removeEventListener('keydown', esc1); };
   const esc1 = (e) => { if (e.key === 'Escape') fechar(); };
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('button')) fechar(); });
@@ -1214,7 +1227,7 @@ function abrirKit(id) {
     const cb = document.getElementById('k-emb'); if (cb) cb.addEventListener('change', () => { comEmb = cb.checked; pos = false; desenharK(); });
     const cl = document.getElementById('k-laco'); if (cl) cl.addEventListener('change', () => { comLaco = cl.checked; pos = false; desenharK(); });
     const ad = document.getElementById('k-add');
-    if (ad) ad.addEventListener('click', () => { const a = brindeAgora();
+    if (ad) ad.addEventListener('click', () => { const a = brindesGanhos();
       if (lojas.length === 1 && !S.loja) { S.loja = lojas[0]; guarda.set('bm-loja', S.loja); }
       kitLinhas(k, comEmb, comLaco).forEach((l) => { const key = l.v ? l.p.id + '|' + l.v.id : l.p.id; S.sacola[key] = Math.min(99, (S.sacola[key] || 0) + l.q); }); if (ajustarSacola()) avisoQtd('Alguns itens do kit têm poucas unidades on-line; ajustamos a sacola.');
       guarda.set('bm-sacola', S.sacola); contarSacola(); pos = true; desenharK(); desenhar(); comemorar(a); });
@@ -1304,16 +1317,18 @@ async function enviarPedido() {
   if (!document.getElementById('f-ok').checked) return erro(ERR.consent_required);
   bt.disabled = true; bt.lastChild.textContent = 'Registrando…'; errEl.innerHTML = '';
   try {
+    // Com login, o pedido fica guardado na conta da cliente (aparece em Meus pedidos em qualquer aparelho)
+    const conta = await tokenValido().catch(() => '');
     const r = await fetch(QC + '/rest/v1/rpc/qc_place_order', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' },
+      headers: { apikey: QC_KEY, Authorization: 'Bearer ' + (conta || QC_KEY), 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_store: lj.id, p_name: g('f-nome'), p_phone: g('f-tel'), p_fulfillment: S.como, p_address: S.como === 'entrega' ? g('f-end') : null,
-        p_notes: [coresTxt(ls), kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: juntarItens(ls), p_consent: true }) });
+        p_notes: [coresTxt(ls), kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', conta && brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: juntarItens(ls), p_consent: true }) });
     const j = await r.json().catch(() => null);
     if (!r.ok) { const m = j && typeof j.message === 'string' ? j.message : ''; const k = Object.keys(ERR).find((x) => m.includes(x)); throw new Error(k ? ERR[k] : 'Não foi possível enviar agora. Tente de novo em instantes.'); }
     const num = Number(j && j.number) || 0, itens = lista(j && j.items, 100);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
-      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`), S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
+      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
       `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola);
     if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }

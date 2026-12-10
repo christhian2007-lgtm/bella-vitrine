@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iq7IUc4qG9XoMf3m4bw9opZgPLDJI5ZuOwBU0d0Zyas='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iq7IUc4qG9XoMf3m4bw9opZgPLDJI5ZuOwBU0d0Zyas='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -26,7 +26,7 @@
 :root{
   color-scheme:light;
   --bg:#FBF7F8; --bg-top:#FFF6FA; --card:#FFFFFF; --surface-2:#F6F0F3; --bd:#EFE2E8; --field-bd:#9A8790;
-  --tx:#26191F; --mu:#75666D; --pk:#E8689E; --pk-text:#C2346F; --grad:linear-gradient(135deg,#F48FB8,#E8689E);
+  --tx:#26191F; --mu:#75666D; --pk:#E8689E; --pk-text:#C2346F; --grad:linear-gradient(135deg,#CC4280,#B23A6E); --grad-soft:linear-gradient(135deg,#F48FB8,#E8689E); --font-display:'Playfair Display',Georgia,serif;
   --pk-soft:#FFF0F5; --pk-tx:#B23A6E; --berry:#B23A6E; --on-pk:#fff;
   --ok:#167A53; --ok-bg:#DDF5EA; --warn:#A04C14; --warn-bg:#FFEBDD; --bad:#B8293F; --bad-bg:#FDE3E8;
   --scrim:rgba(38,25,31,.35);
@@ -47,7 +47,9 @@ img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--pk);outline-offset:2px;border-radius:12px}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-display.woff2') format('woff2');font-weight:400 900;font-display:swap}
 h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--font-display);letter-spacing:0!important}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .i{width:22px;height:22px;flex:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -204,7 +206,7 @@ main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 34px)}
 .tabs{position:fixed;z-index:35;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
 .tabs .wrap{display:flex;justify-content:center}
 .tabbar{pointer-events:auto;width:100%;max-width:520px;height:var(--tab-h);padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(244,143,184,.94),rgba(232,104,158,.94));border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+  background:linear-gradient(135deg,rgba(204,66,128,.94),rgba(178,58,110,.94));border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
 .tab{position:relative;display:grid;place-items:center;align-content:center;gap:2px;border-radius:999px;color:rgba(255,255,255,.86);font-size:11px;white-space:nowrap;font-weight:600;border:1px solid transparent}
 .tab .i{width:21px;height:21px}
 .tab[aria-current="page"]{color:#fff;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 8px 24px #00000040}

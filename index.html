@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iq7IUc4qG9XoMf3m4bw9opZgPLDJI5ZuOwBU0d0Zyas='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lZLy084b/C3ViKJso+kiw9WgsBZvuc3ceiZPDb2vYQ8='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -511,6 +511,7 @@ function limpar(c) {
     msg: texto(k.whatsappMensagem, 200) || 'Olá, Bella Mix! Vim pelo site.',
     insta: insta(k.instagram),
     atendimento: whats(k.atendimento) || ATENDIMENTO,
+    pix: texto(k.pix, 77),
     contas: lista(k.instagramContas, 4).map((a) => ({ usuario: insta(a && a.usuario), lojas: texto(a && a.lojas, 60) })).filter((a) => a.usuario),
     grande: texto(d.grande, 40) || 'Qualquer produto',
     texto: texto((c.inicio || {}).texto, 220),
@@ -521,7 +522,7 @@ function limpar(c) {
     videos: lista(c.videos, 20).map((v) => ({ url: midia(v && v.url), capa: midia(v && v.capa), produto: uuid(v && v.produto), titulo: texto(v && v.titulo, 60) })).filter((v) => v.url),
     lojas: lista(c.lojas, 10).map((l) => ({
       nome: texto(l.nome, 40), regiao: texto(l.regiao, 40), endereco: texto(l.endereco, 160), mapa: texto(l.mapa || l.endereco, 160),
-      horario: lista(l.horario, 4).map((x) => texto(x, 60)).filter(Boolean), whatsapp: whats(l.whatsapp), instagram: insta(l.instagram)
+      horario: lista(l.horario, 4).map((x) => texto(x, 60)).filter(Boolean), whatsapp: whats(l.whatsapp), instagram: insta(l.instagram), pix: texto(l.pix, 77)
     })).filter((l) => l.nome)
   };
 }
@@ -893,7 +894,7 @@ async function carregarMeusPedidos() {
       ${canc ? '' : `<ol class="mp-passos">${passos.map(([, t], i) => `<li class="${i < idx ? 'feito' : i === idx ? 'agora' : ''}"><i></i><span>${esc(t)}</span></li>`).join('')}</ol>`}</div>`; }).join('')}</div></div>`;
 }
 setInterval(() => { if (document.visibilityState === 'visible' && S.aba === 'perfil') carregarMeusPedidos(); }, 20000);
-document.addEventListener('click', (e) => { if (e.target.closest('[data-ir-conta]')) { const c = document.querySelector('.gf-cel'); if (c) c.remove(); fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); return; } if (e.target.closest('[data-acomp]')) { fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); } });
+document.addEventListener('click', (e) => { const px = e.target.closest('[data-pix]'); if (px) { navigator.clipboard.writeText(px.dataset.pix).then(() => { px.textContent = 'Código copiado'; }).catch(() => {}); return; } if (e.target.closest('[data-ir-conta]')) { const c = document.querySelector('.gf-cel'); if (c) c.remove(); fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); return; } if (e.target.closest('[data-acomp]')) { fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); } });
 
 function desenharConta() {
   const el = document.getElementById('conta'); if (!el) return;
@@ -1287,16 +1288,16 @@ function abrirSacola() {
     <div class="sum"><span>Total</span><b>${brl(tot)}</b></div>
     <form class="form" id="pedido" novalidate>
       <label class="fld">Loja<select class="inp" id="f-loja"><option value="">${lojas.length ? 'Escolha a loja' : 'Nenhuma loja tem todos estes itens on-line agora'}</option>${lojas.map((l) => `<option value="${l.id}" ${l.id === S.loja ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
-      ${lj && (lj.retira || lj.entrega) ? `<div class="seg" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}Receber em casa</button>` : ''}</div>` : ''}
-      ${lj && S.como === 'retirada' && lj.endereco ? `<p class="note">${esc(lj.endereco)}</p>` : ''}
-      ${S.como === 'entrega' ? `<label class="fld">Endereço de entrega<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, bairro e ponto de referência">${esc(dados.end || '')}</textarea></label>${lj && lj.notaEntrega ? `<p class="note">${esc(lj.notaEntrega)}</p>` : ''}` : ''}
+      ${lj && (lj.retira || lj.entrega) ? `<div class="seg" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}Entrega por app</button>` : ''}</div>` : ''}
+      ${lj && S.como === 'retirada' ? `<p class="note">Pronto para retirada em até 1 dia útil. A loja avisa você pelo WhatsApp.${lj.endereco ? '<br>' + esc(lj.endereco) : ''}</p>` : ''}
+      ${S.como === 'entrega' ? `<label class="fld">Endereço de entrega<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, bairro e ponto de referência">${esc(dados.end || '')}</textarea></label><p class="note"><b>Entrega por aplicativo (Uber ou 99), por conta da cliente.</b></p>${lj && lj.notaEntrega ? `<p class="note">${esc(lj.notaEntrega)}</p>` : ''}` : ''}
       <label class="fld">Seu nome<input class="inp" id="f-nome" maxlength="120" autocomplete="name" value="${esc(dados.nome || '')}"></label>
       <label class="fld">Seu WhatsApp (com DDD)<input class="inp" id="f-tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="21 98888-7777" value="${esc(dados.tel || '')}"></label>
       <label class="fld">Observação (opcional)<input class="inp" id="f-obs" maxlength="500" placeholder="Ex.: horário para retirar"></label>
       <label class="ok"><input type="checkbox" id="f-ok"><span>Autorizo o uso do meu nome e WhatsApp para atender este pedido, e do endereço só se eu escolher entrega. Os dados não são vendidos nem usados para propaganda. <a href="#" data-privacidade>Saiba mais</a></span></label>
       <div id="f-err"></div>
       <button class="btn btn-p" id="f-enviar">${IC.wa}<span>Finalizar pelo WhatsApp</span></button>
-      <p class="note">O Bella Atendimento confirma o pedido e o pagamento com você.</p>
+      <p class="note">A loja confirma o pedido e o pagamento com você pelo WhatsApp.</p>
     </form>`}`);
   const pn = document.getElementById('folha-pn');
   pn.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => { salvar(); mexer(b.dataset.q, +b.dataset.d); abrirSacola(); }));
@@ -1328,17 +1329,32 @@ async function enviarPedido() {
     const j = await r.json().catch(() => null);
     if (!r.ok) { const m = j && typeof j.message === 'string' ? j.message : ''; const k = Object.keys(ERR).find((x) => m.includes(x)); throw new Error(k ? ERR[k] : 'Não foi possível enviar agora. Tente de novo em instantes.'); }
     const num = Number(j && j.number) || 0, itens = lista(j && j.items, 100);
+    const sem = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const lc = (S.c.lojas || []).find((l) => sem(lj.nome).startsWith(sem(l.nome)) || sem(l.nome).startsWith(sem(lj.nome))) || {};
+    const lojaWa = lc.whatsapp || S.c.atendimento, totalPed = Number(j && j.subtotal) || 0, pix = pixCopiaCola(lc.pix || S.c.pix, totalPed, num);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
-      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), S.como === 'entrega' ? `Entrega: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
-      `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
+      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
+      'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola);
     if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }
     abrirFolha(`${cab('Pedido registrado')}<div class="done"><span class="mk"><img src="${esc(S.c.borboleta)}" alt=""></span><h3>Pedido nº ${num}</h3>
-      <p>Agora é só enviar a mensagem para o Bella Atendimento no WhatsApp. A gente confirma o pedido e o pagamento com você.</p>
-      <a class="btn btn-p" href="https://wa.me/${S.c.atendimento}?text=${encodeURIComponent(msg)}" ${ext}>${IC.wa}Enviar no WhatsApp</a>
+      <p>Pagamento só por <b>Pix</b>. ${pix ? `Copie o código abaixo, pague no app do seu banco e envie o comprovante junto com a mensagem para a loja ${esc(lj.nome)}.` : `Envie a mensagem para a loja ${esc(lj.nome)} no WhatsApp e ela manda a chave Pix para você.`}</p>
+      ${pix ? `<div class="box" style="padding:12px;display:grid;gap:8px"><b>Pix copia e cola · ${brl(totalPed)}</b><small style="word-break:break-all;font-size:11px;color:var(--mu)">${esc(pix)}</small><button type="button" class="btn btn-s" data-pix="${esc(pix)}">Copiar código Pix</button></div>` : ''}
+      <a class="btn btn-p" href="https://wa.me/${lojaWa}?text=${encodeURIComponent(msg)}" ${ext}>${IC.wa}Enviar no WhatsApp</a>
       <button class="btn btn-s" data-acomp>Acompanhar meu pedido</button></div>`);
   } catch (e) { bt.disabled = false; bt.lastChild.textContent = 'Finalizar pelo WhatsApp'; erro(e && e.message ? e.message : 'Não foi possível enviar agora.'); }
+}
+
+// ---------- Pix copia e cola (padrão BR Code do Banco Central; a loja confere o pagamento) ----------
+function pixCopiaCola(chave, total, pedido) {
+  chave = String(chave || '').trim(); if (!chave || !(total > 0)) return '';
+  const f = (id, v) => id + String(v.length).padStart(2, '0') + v;
+  const ped = 'PED' + String(pedido || 0).replace(/\D/g, '').slice(0, 20);
+  let s = f('00', '01') + f('26', f('00', 'BR.GOV.BCB.PIX') + f('01', chave)) + f('52', '0000') + f('53', '986') + f('54', total.toFixed(2)) +
+    f('58', 'BR') + f('59', 'BELLA MIX') + f('60', 'RIO DE JANEIRO') + f('62', f('05', ped)) + '6304';
+  let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let b = 0; b < 8; b++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+  return s + c.toString(16).toUpperCase().padStart(4, '0');
 }
 
 // ---------- Vídeos em tela cheia (toque à direita = próximo, à esquerda = volta) ----------

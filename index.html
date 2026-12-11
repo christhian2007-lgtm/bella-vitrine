@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eXMykXHY2l91EkkzrGW7AHZAVp+AA1l9Fnx/A8BdDAc='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GiRrzQzIDSWeRqhHRR5Wf0hPB5DuDvw7Casyjq3WIJs='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -333,6 +333,7 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--surface-2)}
 .seg button{height:42px;border-radius:999px;font-size:14px;font-weight:600;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button .i{width:17px;height:17px}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px}.seg.s3 button,.seg.fo button{height:auto;min-height:52px;flex-direction:column;gap:2px;border-radius:16px;font-size:13px;padding:6px 4px;line-height:1.2}.seg.fo{border-radius:20px}.seg.fo small{font-weight:500;color:var(--mu)}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--berry);box-shadow:0 1px 3px rgba(38,25,31,.12)}
 .ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mu);line-height:1.45}
 .ok input{width:20px;height:20px;margin:1px 0 0;accent-color:#C2346F;flex:none}
@@ -467,6 +468,7 @@ const IC = {
   play: '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   store: svg('<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>'),
+  caixa: svg('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'),
   truck: svg('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
   share: svg('<path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
   tagI: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),
@@ -1274,6 +1276,31 @@ function verProduto(pid) {
 function juntarItens(ls) { const m = new Map(); ls.forEach((l) => { const k = l.p.id + '|' + (l.v ? l.v.id : ''); const x = m.get(k); if (x) x.qty += l.q; else m.set(k, { product_id: l.p.id, variant_id: l.v ? l.v.id : null, qty: l.q }); }); return [...m.values()]; }
 const coresTxt = (ls) => { const t = ls.filter((l) => l.tom).map((l) => `${l.p.nome} cor ${l.tom.nome} ×${l.q}`); return t.length ? 'Cores: ' + t.join(', ') : ''; };
 
+// ---------- Correios (SuperFrete): o servidor calcula com o peso e o tamanho cadastrados ----------
+const FRETE_LOJAS = ['parkshopping-cg'];
+const freteChave = (ls, cep) => cep + '|' + ls.map((l) => (l.p.bid || '?') + 'x' + l.q).sort().join(',');
+async function calcularFrete() {
+  const ls = linhas(), el = document.getElementById('f-cep'), cep = (el ? el.value : '').replace(/\D/g, '');
+  salvar(); S.frete = null; S.fretes = null; S.freteErr = '';
+  if (cep.length !== 8) { S.freteErr = 'Digite o CEP com 8 números.'; return abrirSacola(); }
+  const sem = ls.filter((l) => !l.p.bid);
+  if (sem.length) { S.freteErr = `Ainda não enviamos pelos Correios: ${sem.map((l) => l.p.nome).join(', ')}.`; return abrirSacola(); }
+  const bt = document.querySelector('[data-frete]'); if (bt) { bt.disabled = true; bt.textContent = 'Calculando…'; }
+  try {
+    const itens = []; ls.forEach((l) => { const x = itens.find((i) => i.id === l.p.bid); if (x) x.qtd += l.q; else itens.push({ id: l.p.bid, qtd: l.q }); });
+    const r = await fetch(BELLA + '/functions/v1/bella-frete', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ cep, loja: S.loja, itens, valor: ls.reduce((a, l) => a + preco(l.p) * l.q, 0) }) });
+    const j = await r.json().catch(() => null), op = lista(j && j.opcoes, 5).filter((o) => o && Number(o.preco) > 0);
+    if (j && j.erro === 'sem_medidas') { const f = lista(j.faltam, 60); S.freteErr = `Ainda não enviamos pelos Correios: ${ls.filter((l) => f.includes(l.p.bid)).map((l) => l.p.nome).join(', ')}. Escolha retirar na loja ou Uber ou 99.`; }
+    else if (j && j.erro === 'grande') S.freteErr = 'Este pedido não cabe em uma caixa dos Correios. Fale com a loja pelo WhatsApp.';
+    else if (j && j.erro === 'cep') S.freteErr = 'CEP não encontrado. Confira e tente de novo.';
+    else if (!r.ok || !op.length) S.freteErr = 'Não deu para calcular o frete agora. Tente de novo em instantes.';
+    else { S.fretes = op.map((o) => ({ id: Number(o.id) | 0, nome: texto(o.nome, 30), preco: Math.round(Number(o.preco) * 100) / 100, prazo: Number(o.prazo) | 0 })); S.freteCep = cep; S.freteK = freteChave(ls, cep); S.frete = S.fretes[0]; }
+  } catch (e) { S.freteErr = 'Não deu para calcular o frete agora. Tente de novo em instantes.'; }
+  abrirSacola();
+}
+const cepFmt = (c) => String(c || '').replace(/\D/g, '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
+
 function abrirSacola() {
   const ls = linhas(), lojas = S.cat.L.filter((l) => l.ok && ls.every((x) => lojaTem(x, l.id)));
   if (!lojas.some((l) => l.id === S.loja)) S.loja = lojas.length === 1 ? lojas[0].id : '';
@@ -1281,6 +1308,9 @@ function abrirSacola() {
   const lj = lojas.find((l) => l.id === S.loja);
   if (lj && S.como === 'entrega' && !lj.entrega) S.como = 'retirada';
   if (lj && S.como === 'retirada' && !lj.retira && lj.entrega) S.como = 'entrega';
+  if (S.como === 'correios' && (!lj || !FRETE_LOJAS.includes(lj.id))) S.como = lj && lj.retira ? 'retirada' : 'entrega';
+  if (S.fretes && S.freteK !== freteChave(ls, S.freteCep)) { S.fretes = null; S.frete = null; }
+  const fr = S.como === 'correios' && S.frete ? S.frete.preco : 0;
   const tot = ls.reduce((a, l) => a + preco(l.p) * l.q, 0), dados = guarda.get('bm-dados', {}) || {};
   abrirFolha(`${cab('Sua sacola')}
     ${!ls.length ? `${vazio('Sua sacola está vazia', 'Escolha algo lindo na vitrine.', '<button class="btn btn-p" style="width:auto" data-fechar data-aba="inicio">Ver produtos</button>')}` : `
@@ -1288,11 +1318,17 @@ function abrirSacola() {
       <div><b>${esc(l.p.nome)}</b><small>${l.v && !l.tom ? esc(l.v.nome) + ' · ' : ''}${l.tom ? 'Cor ' + esc(l.tom.nome) + ' · ' : ''}${brl(preco(l.p))} cada</small></div>
       <div class="qty"><button type="button" data-q="${esc(l.k)}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${esc(l.k)}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('')}</div>
     ${barraBrinde(tot)}
-    <div class="sum"><span>Total</span><b>${brl(tot)}</b></div>
+    ${fr ? `<div class="sum" style="font-size:14px"><span>Produtos</span><span>${brl(tot)}</span></div><div class="sum" style="font-size:14px"><span>Frete ${esc(S.frete.nome)}</span><span>${brl(fr)}</span></div>` : ''}
+    <div class="sum"><span>Total</span><b>${brl(tot + fr)}</b></div>
     <form class="form" id="pedido" novalidate>
       <label class="fld">Loja<select class="inp" id="f-loja"><option value="">${lojas.length ? 'Escolha a loja' : 'Nenhuma loja tem todos estes itens on-line agora'}</option>${lojas.map((l) => `<option value="${l.id}" ${l.id === S.loja ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
       ${ls.length && !lojas.length ? `<div class="note" style="text-align:left">${S.cat.L.filter((l) => l.ok && [...S.cat.D].some((k) => k.endsWith('|' + l.id))).map((l) => { const f = ls.filter((x) => !lojaTem(x, l.id)); return f.length ? `<p style="margin:4px 0"><b>${esc(l.nome)}:</b> sem ${f.map((x) => esc(x.p.nome + (x.v ? ' ' + x.v.nome : ''))).join(', ')} on-line agora.</p>` : ''; }).join('')}<p style="margin:4px 0">Tire esses itens da sacola para pedir nessa loja.</p></div>` : ''}
-      ${lj && (lj.retira || lj.entrega) ? `<div class="seg" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}Entrega por app</button>` : ''}</div>` : ''}
+      ${lj && (lj.retira || lj.entrega) ? `<div class="seg${FRETE_LOJAS.includes(lj.id) && lj.retira && lj.entrega ? ' s3' : ''}" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}${FRETE_LOJAS.includes(lj.id) ? 'Uber ou 99' : 'Entrega por app'}</button>` : ''}${FRETE_LOJAS.includes(lj.id) ? `<button type="button" data-como="correios" aria-pressed="${S.como === 'correios'}">${IC.caixa}Correios</button>` : ''}</div>` : ''}
+      ${lj && S.como === 'correios' ? `<div class="fld">CEP de entrega<div style="display:flex;gap:8px"><input class="inp" id="f-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" value="${esc(cepFmt(S.freteCep || dados.cep || ''))}" style="flex:1"><button type="button" class="btn btn-s" data-frete style="width:auto">Calcular</button></div></div>
+        ${S.freteErr ? `<div class="err" role="alert">${esc(S.freteErr)}</div>` : ''}
+        ${S.fretes ? `<div class="seg fo" role="group" aria-label="Tipo de envio">${S.fretes.map((o, i) => `<button type="button" data-fop="${i}" aria-pressed="${S.frete === o}"><span>${esc(o.nome)} · ${brl(o.preco)}</span>${o.prazo ? `<small>${o.prazo} ${o.prazo === 1 ? 'dia útil' : 'dias úteis'}</small>` : ''}</button>`).join('')}</div>
+        <label class="fld">Endereço completo<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, complemento, bairro e cidade">${esc(dados.end || '')}</textarea></label>` : ''}
+        <p class="note">Envio pelos Correios a partir da loja ${esc(lj.nome)}. O prazo conta depois que a loja confirmar o Pix e postar o pedido.</p>` : ''}
       ${lj && S.como === 'retirada' ? `<p class="note">Pronto para retirada em até 1 dia útil. A loja avisa você pelo WhatsApp.${lj.endereco ? '<br>' + esc(lj.endereco) : ''}</p>` : ''}
       ${S.como === 'entrega' ? `<label class="fld">Endereço de entrega<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, bairro e ponto de referência">${esc(dados.end || '')}</textarea></label><p class="note"><b>Entrega por aplicativo (Uber ou 99), por conta da cliente.</b></p>${lj && lj.notaEntrega ? `<p class="note">${esc(lj.notaEntrega)}</p>` : ''}` : ''}
       <label class="fld">Seu nome<input class="inp" id="f-nome" maxlength="120" autocomplete="name" value="${esc(dados.nome || '')}"></label>
@@ -1307,9 +1343,12 @@ function abrirSacola() {
   pn.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => { salvar(); mexer(b.dataset.q, +b.dataset.d); abrirSacola(); }));
   const sel = document.getElementById('f-loja'); if (sel) sel.addEventListener('change', () => { salvar(); S.loja = sel.value; guarda.set('bm-loja', S.loja); abrirSacola(); });
   pn.querySelectorAll('[data-como]').forEach((b) => b.addEventListener('click', () => { salvar(); S.como = b.dataset.como; abrirSacola(); }));
+  const fb = pn.querySelector('[data-frete]'); if (fb) fb.addEventListener('click', calcularFrete);
+  const fc = document.getElementById('f-cep'); if (fc) fc.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); calcularFrete(); } });
+  pn.querySelectorAll('[data-fop]').forEach((b) => b.addEventListener('click', () => { salvar(); S.frete = S.fretes[+b.dataset.fop] || null; abrirSacola(); }));
   const f = document.getElementById('pedido'); if (f) f.addEventListener('submit', (e) => { e.preventDefault(); salvar(); enviarPedido(); });
 }
-function salvar() { const g = (id) => { const e = document.getElementById(id); return e ? e.value : undefined; }; const d = guarda.get('bm-dados', {}) || {}; guarda.set('bm-dados', { nome: g('f-nome') ?? d.nome, tel: g('f-tel') ?? d.tel, end: g('f-end') ?? d.end }); }
+function salvar() { const g = (id) => { const e = document.getElementById(id); return e ? e.value : undefined; }; const d = guarda.get('bm-dados', {}) || {}; guarda.set('bm-dados', { nome: g('f-nome') ?? d.nome, tel: g('f-tel') ?? d.tel, end: g('f-end') ?? d.end, cep: (g('f-cep') ?? d.cep ?? '').replace(/\D/g, '').slice(0, 8) }); }
 
 async function enviarPedido() {
   const g = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -1320,7 +1359,10 @@ async function enviarPedido() {
   if (!lj) return erro('Escolha a loja.');
   if (g('f-nome').length < 2) return erro(ERR.invalid_name);
   if (g('f-tel').replace(/\D/g, '').length < 10) return erro(ERR.invalid_phone);
-  if (S.como === 'entrega' && g('f-end').length < 8) return erro(ERR.address_required);
+  const cor = S.como === 'correios';
+  if (cor && (!S.frete || S.freteK !== freteChave(ls, S.freteCep))) return erro('Calcule o frete e escolha PAC ou SEDEX.');
+  if ((S.como === 'entrega' || cor) && g('f-end').length < 8) return erro(ERR.address_required);
+  const fr = cor ? S.frete.preco : 0, envio = cor ? `Correios ${S.frete.nome} ${brl(fr)}` : '';
   if (!document.getElementById('f-ok').checked) return erro(ERR.consent_required);
   bt.disabled = true; bt.lastChild.textContent = 'Registrando…'; errEl.innerHTML = '';
   try {
@@ -1328,19 +1370,19 @@ async function enviarPedido() {
     const conta = await tokenValido().catch(() => '');
     const r = await fetch(QC + '/rest/v1/rpc/qc_place_order', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { apikey: QC_KEY, Authorization: 'Bearer ' + (conta || QC_KEY), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_store: lj.id, p_name: g('f-nome'), p_phone: g('f-tel'), p_fulfillment: S.como, p_address: S.como === 'entrega' ? g('f-end') : null,
-        p_notes: [coresTxt(ls), kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', conta && brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: juntarItens(ls), p_consent: true }) });
+      body: JSON.stringify({ p_store: lj.id, p_name: g('f-nome'), p_phone: g('f-tel'), p_fulfillment: cor ? 'entrega' : S.como, p_address: cor ? `${envio} · CEP ${cepFmt(S.freteCep)} · ${g('f-end')}`.slice(0, 300) : S.como === 'entrega' ? g('f-end') : null,
+        p_notes: [envio ? 'Frete ' + envio : '', coresTxt(ls), kitsNaSacola().length ? 'Kit: ' + kitsNaSacola().join(' + ') : '', conta && brindeAgora().length ? 'Brinde: ' + brindeAgora().join(' + ') : '', g('f-obs')].filter(Boolean).join(' · ').slice(0, 500) || null, p_items: juntarItens(ls), p_consent: true }) });
     const j = await r.json().catch(() => null);
     if (!r.ok) { const m = j && typeof j.message === 'string' ? j.message : ''; const k = Object.keys(ERR).find((x) => m.includes(x)); throw new Error(k ? ERR[k] : 'Não foi possível enviar agora. Tente de novo em instantes.'); }
     const num = Number(j && j.number) || 0, itens = lista(j && j.items, 100);
     const sem = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const lc = (S.c.lojas || []).find((l) => sem(lj.nome).startsWith(sem(l.nome)) || sem(l.nome).startsWith(sem(lj.nome))) || {};
-    const lojaWa = lc.whatsapp || S.c.atendimento, totalPed = Number(j && j.subtotal) || 0, pix = pixCopiaCola(lc.pix || S.c.pix, totalPed, num);
+    const lojaWa = lc.whatsapp || S.c.atendimento, totalPed = Math.round(((Number(j && j.subtotal) || 0) + fr) * 100) / 100, pix = pixCopiaCola(lc.pix || S.c.pix, totalPed, num);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
-      `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
+      ...(fr ? [`Produtos: ${brl(Number(j && j.subtotal) || 0)}`, `Frete Correios ${S.frete.nome}: ${brl(fr)}`] : []), `*Total: ${brl(totalPed)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), cor ? `Envio pelos Correios (${S.frete.nome}${S.frete.prazo ? ', ' + S.frete.prazo + (S.frete.prazo === 1 ? ' dia útil' : ' dias úteis') : ''}) · CEP ${cepFmt(S.freteCep)}: ${g('f-end')}` : S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
       'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : []), '', '📎 Segue o comprovante do Pix.'].join('\n');
-    S.sacola = {}; guarda.set('bm-sacola', S.sacola);
+    S.sacola = {}; guarda.set('bm-sacola', S.sacola); S.frete = null; S.fretes = null;
     if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num, pix, wa: lojaWa, loja: lj.nome, total: totalPed }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }
     folhaPagar({ num, loja: lj.nome, wa: lojaWa, pix, total: totalPed, msg, novo: true });
   } catch (e) { bt.disabled = false; bt.lastChild.textContent = 'Finalizar pelo WhatsApp'; erro(e && e.message ? e.message : 'Não foi possível enviar agora.'); }

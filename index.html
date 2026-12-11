@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBWqVIf4CJuDAA1seBi8/vWryQ8iOKhS0eA+lNTjpBk='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGN+v25c1x7lakj5GFt0lwXGtJY4ZumT0mLLnwwwT3A='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -891,9 +891,12 @@ async function carregarMeusPedidos() {
       <small>${esc(texto(o.store, 80))} · ${brl(Number(o.subtotal) || 0)} · ${new Date(o.created_at).toLocaleDateString('pt-BR')}</small>
       ${Array.isArray(o.items) && o.items.length ? `<small class="mp-it">${o.items.slice(0, 6).map((i) => `${Number(i.qty) || 1}× ${esc(texto(i.name, 120))}`).join(' · ')}${o.items.length > 6 ? ' …' : ''}</small>` : ''}
       ${o.gift ? `<span class="mp-gift">${IC_GIFT}<span>Brinde: <b>${esc(texto(o.gift, 120))}</b>${canc ? '' : idx >= 3 ? ' · retire junto com o pedido' : ' · a loja separa junto'}</span></span>` : ''}
+      ${!canc && st === 'novo' && pagarDe(o.id) ? `<button type="button" class="btn btn-p" style="margin-top:8px" data-pagar="${esc(o.id)}">Pagar com Pix</button>` : ''}
       ${canc ? '' : `<ol class="mp-passos">${passos.map(([, t], i) => `<li class="${i < idx ? 'feito' : i === idx ? 'agora' : ''}"><i></i><span>${esc(t)}</span></li>`).join('')}</ol>`}</div>`; }).join('')}</div></div>`;
 }
 setInterval(() => { if (document.visibilityState === 'visible' && S.aba === 'perfil') carregarMeusPedidos(); }, 20000);
+const pagarDe = (id) => { const x = (guarda.get('bm-pedidos', []) || []).find((p) => p && p.id === id); return x && x.wa && Number(x.total) > 0 ? x : null; };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-pagar]'); if (!b) return; const x = pagarDe(b.dataset.pagar); if (x) folhaPagar({ num: x.n, loja: x.loja, wa: x.wa, pix: x.pix, total: x.total }); });
 document.addEventListener('click', (e) => { const px = e.target.closest('[data-pix]'); if (px) { navigator.clipboard.writeText(px.dataset.pix).then(() => { px.textContent = 'Código copiado'; }).catch(() => {}); return; } if (e.target.closest('[data-ir-conta]')) { const c = document.querySelector('.gf-cel'); if (c) c.remove(); fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); return; } if (e.target.closest('[data-acomp]')) { fecharFolha(); S.aba = 'perfil'; desenhar(); window.scrollTo({ top: 0 }); } });
 
 function desenharConta() {
@@ -1336,15 +1339,25 @@ async function enviarPedido() {
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
       `*Total: ${brl(Number(j && j.subtotal) || 0)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
-      'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : [])].join('\n');
+      'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : []), '', '📎 Segue o comprovante do Pix.'].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola);
-    if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }
-    abrirFolha(`${cab('Pedido registrado')}<div class="done"><span class="mk"><img src="${esc(S.c.borboleta)}" alt=""></span><h3>Pedido nº ${num}</h3>
-      <p>Pagamento só por <b>Pix</b>. ${pix ? `Copie o código abaixo, pague no app do seu banco e envie o comprovante junto com a mensagem para a loja ${esc(lj.nome)}.` : `Envie a mensagem para a loja ${esc(lj.nome)} no WhatsApp e ela manda a chave Pix para você.`}</p>
-      ${pix ? `<div class="box" style="padding:12px;display:grid;gap:8px"><b>Pix copia e cola · ${brl(totalPed)}</b><small style="word-break:break-all;font-size:11px;color:var(--mu)">${esc(pix)}</small><button type="button" class="btn btn-s" data-pix="${esc(pix)}">Copiar código Pix</button></div>` : ''}
-      <a class="btn btn-p" href="https://wa.me/${lojaWa}?text=${encodeURIComponent(msg)}" ${ext}>${IC.wa}Enviar no WhatsApp</a>
-      <button class="btn btn-s" data-acomp>Acompanhar meu pedido</button></div>`);
+    if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num, pix, wa: lojaWa, loja: lj.nome, total: totalPed }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }
+    folhaPagar({ num, loja: lj.nome, wa: lojaWa, pix, total: totalPed, msg, novo: true });
   } catch (e) { bt.disabled = false; bt.lastChild.textContent = 'Finalizar pelo WhatsApp'; erro(e && e.message ? e.message : 'Não foi possível enviar agora.'); }
+}
+
+// ---------- Tela de pagamento: copiar Pix, pagar no banco, mandar comprovante para a loja ----------
+function folhaPagar(o) {
+  const msg = o.msg || `Olá, Bella Mix! Segue o comprovante do Pix do *pedido nº ${o.num}* (${brl(o.total || 0)}).`;
+  const passo = (n, t, corpo) => `<div class="box" style="padding:14px;display:grid;gap:10px;text-align:left;width:100%"><b style="display:flex;gap:10px;align-items:center"><span style="flex:0 0 28px;height:28px;border-radius:999px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px">${n}</span>${t}</b>${corpo}</div>`;
+  abrirFolha(`${cab(o.novo ? 'Pedido registrado' : 'Pagar pedido')}<div class="done"><span class="mk"><img src="${esc(S.c.borboleta)}" alt=""></span><h3>Pedido nº ${o.num}</h3>
+    <p>Total a pagar: <b style="font-size:20px;color:var(--pk-tx,var(--pk))">${brl(o.total || 0)}</b><br>Pagamento só por <b>Pix</b>.</p>
+    ${o.pix ? passo(1, 'Copie o código Pix', `<small style="word-break:break-all;font-size:11px;color:var(--mu)">${esc(o.pix)}</small><button type="button" class="btn btn-p" data-pix="${esc(o.pix)}">Copiar código Pix</button>`)
+      + passo(2, 'Pague no app do seu banco', `<small style="color:var(--mu)">Abra o app do banco, escolha <b>Pix › Pix copia e cola</b>, cole o código e confira: valor <b>${brl(o.total || 0)}</b>, recebedor <b>Bella Mix</b>.</small>`)
+      : passo(1, 'Peça a chave Pix', `<small style="color:var(--mu)">A loja envia a chave Pix pelo WhatsApp.</small>`)}
+    ${passo(o.pix ? 3 : 2, `Envie o comprovante para a loja ${esc(o.loja || '')}`, `<a class="btn ${o.pix ? 'btn-s' : 'btn-p'}" href="https://wa.me/${o.wa}?text=${encodeURIComponent(msg)}" ${ext}>${IC.wa}Enviar no WhatsApp</a>`)}
+    <p class="note">Seu pedido é separado depois que a loja confirmar o Pix. Guarde o comprovante.</p>
+    <button class="btn btn-s" data-acomp>Acompanhar meu pedido</button></div>`);
 }
 
 // ---------- Pix copia e cola (padrão BR Code do Banco Central; a loja confere o pagamento) ----------

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2ZqOt+dtzpJzhUD7ZPbfnGm7np805pLPSK9+sWVFb4='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8CNYlSFs3BDmNGdwWe1xKUPoq9172yGhf7fM1ZuOTDw='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -333,6 +333,7 @@ textarea.inp{height:auto;min-height:74px;padding:12px 14px;resize:vertical}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--surface-2)}
 .seg button{height:42px;border-radius:999px;font-size:14px;font-weight:600;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button .i{width:17px;height:17px}
+.mp-cod{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--surface-2);display:grid;gap:2px;text-align:center}.mp-cod span{font-size:13px;color:var(--mu)}.mp-cod b{font-size:28px;letter-spacing:.3em;font-variant-numeric:tabular-nums;color:var(--berry)}.mp-cod small{font-size:13px;color:var(--mu)}
 .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px}.seg.s3 button,.seg.fo button{height:auto;min-height:52px;flex-direction:column;gap:2px;border-radius:16px;font-size:13px;padding:6px 4px;line-height:1.2}.seg.fo{border-radius:20px}.seg.fo small{font-weight:500;color:var(--mu)}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--berry);box-shadow:0 1px 3px rgba(38,25,31,.12)}
 .ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mu);line-height:1.45}
@@ -884,6 +885,9 @@ async function carregarMeusPedidos() {
   if (!fora.length) { ls = daConta; } else {
   try { const r = await fetch(QC + '/rest/v1/rpc/qc_order_track', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: { apikey: QC_KEY, Authorization: 'Bearer ' + QC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ids: fora }) }); ls = r.ok ? lista(await r.json(), 20) : []; } catch (e) { if (!daConta.length) return; }
   ls = [...daConta, ...ls.filter((o) => !ids.has(o.id))].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); }
+  // Código de retirada (5 números): vem do sistema da loja, só para quem tem o número secreto do pedido
+  let cods = {}; const ret = ls.filter((o) => o.fulfillment !== 'entrega' && !['entregue', 'cancelado'].includes(texto(o.stage, 20)) && uuid(o.id)).map((o) => uuid(o.id)).slice(0, 20);
+  if (ret.length) try { const r = await fetch(BELLA + '/rest/v1/rpc/bella_pedido_codigo_site', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ids: ret }) }); const j = r.ok ? await r.json() : null; if (j && typeof j === 'object' && !Array.isArray(j)) cods = j; } catch (e) { /* segue sem o código */ }
   if (!document.getElementById('meus-ped')) return;
   el.innerHTML = !ls.length ? '' : `<div class="sec"><div class="sec-h"><div><span class="kick">Acompanhe em tempo real</span><h2>Meus pedidos</h2></div></div><div class="mped">${ls.map((o) => {
     const st = texto(o.stage, 20), ent = o.fulfillment === 'entrega', canc = st === 'cancelado';
@@ -893,6 +897,7 @@ async function carregarMeusPedidos() {
       <small>${esc(texto(o.store, 80))} · ${brl(Number(o.subtotal) || 0)} · ${new Date(o.created_at).toLocaleDateString('pt-BR')}</small>
       ${Array.isArray(o.items) && o.items.length ? `<small class="mp-it">${o.items.slice(0, 6).map((i) => `${Number(i.qty) || 1}× ${esc(texto(i.name, 120))}`).join(' · ')}${o.items.length > 6 ? ' …' : ''}</small>` : ''}
       ${o.gift ? `<span class="mp-gift">${IC_GIFT}<span>Brinde: <b>${esc(texto(o.gift, 120))}</b>${canc ? '' : idx >= 3 ? ' · retire junto com o pedido' : ' · a loja separa junto'}</span></span>` : ''}
+      ${!canc && !ent && st !== 'entregue' ? (/^\d{5}$/.test(String(cods[o.id] || '')) ? `<div class="mp-cod"><span>Código de retirada</span><b>${esc(cods[o.id])}</b><small>Mostre este código na loja para retirar o pedido.</small></div>` : '<small class="mp-it">O código de retirada aparece aqui em instantes.</small>') : ''}
       ${!canc && st === 'novo' && pagarDe(o.id) ? `<button type="button" class="btn btn-p" style="margin-top:8px" data-pagar="${esc(o.id)}">Pagar com Pix</button>` : ''}
       ${canc ? '' : `<ol class="mp-passos">${passos.map(([, t], i) => `<li class="${i < idx ? 'feito' : i === idx ? 'agora' : ''}"><i></i><span>${esc(t)}</span></li>`).join('')}</ol>`}</div>`; }).join('')}</div></div>`;
 }
@@ -1388,7 +1393,7 @@ async function enviarPedido() {
       'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : []), '', '📎 Segue o comprovante do Pix.'].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola); S.frete = null; S.fretes = null;
     if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num, pix, wa: lojaWa, loja: lj.nome, total: totalPed }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }
-    folhaPagar({ num, loja: lj.nome, wa: lojaWa, pix, total: totalPed, msg, novo: true });
+    folhaPagar({ num, loja: lj.nome, wa: lojaWa, pix, total: totalPed, msg, novo: true, ret: S.como === 'retirada' });
   } catch (e) { bt.disabled = false; bt.lastChild.textContent = 'Finalizar pelo WhatsApp'; erro(e && e.message ? e.message : 'Não foi possível enviar agora.'); }
 }
 
@@ -1402,7 +1407,7 @@ function folhaPagar(o) {
       + passo(2, 'Pague no app do seu banco', `<small style="color:var(--mu)">Abra o app do banco, escolha <b>Pix › Pix copia e cola</b>, cole o código e confira: valor <b>${brl(o.total || 0)}</b> e recebedor <b>Bella Mix Comércio de Produtos Cosméticos</b>.</small>`)
       : passo(1, 'Peça a chave Pix', `<small style="color:var(--mu)">A loja envia a chave Pix pelo WhatsApp.</small>`)}
     ${passo(o.pix ? 3 : 2, `Envie o comprovante para a loja ${esc(o.loja || '')}`, `<a class="btn ${o.pix ? 'btn-s' : 'btn-p'}" href="https://wa.me/${o.wa}?text=${encodeURIComponent(msg)}" ${ext}>${IC.wa}Enviar no WhatsApp</a>`)}
-    <p class="note">Seu pedido é separado depois que a loja confirmar o Pix. Guarde o comprovante.</p>
+    <p class="note">Seu pedido é separado depois que a loja confirmar o Pix. Guarde o comprovante.${o.ret ? '<br><b>Para retirar:</b> mostre na loja o código de 5 números que aparece em Meus pedidos.' : ''}</p>
     <button class="btn btn-s" data-acomp>Acompanhar meu pedido</button></div>`);
 }
 

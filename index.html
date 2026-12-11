@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GiRrzQzIDSWeRqhHRR5Wf0hPB5DuDvw7Casyjq3WIJs='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2ZqOt+dtzpJzhUD7ZPbfnGm7np805pLPSK9+sWVFb4='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -1278,6 +1278,10 @@ const coresTxt = (ls) => { const t = ls.filter((l) => l.tom).map((l) => `${l.p.n
 
 // ---------- Correios (SuperFrete): o servidor calcula com o peso e o tamanho cadastrados ----------
 const FRETE_LOJAS = ['parkshopping-cg'];
+const dias = (n) => n + (n === 1 ? ' dia útil' : ' dias úteis');
+S.prazos = { preparo: 1, postagem: 1 };
+fetch(BELLA + '/rest/v1/rpc/bella_vitrine_prazos_site', { method: 'POST', headers: { apikey: BELLA_KEY, 'Content-Type': 'application/json' }, body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+  .then((x) => x.json()).then((j) => { const a = Math.min(30, Math.max(1, Number(j && j.preparo) | 0)), b = Math.min(30, Math.max(1, Number(j && j.postagem) | 0)); S.prazos = { preparo: a, postagem: b }; }).catch(() => {});
 const freteChave = (ls, cep) => cep + '|' + ls.map((l) => (l.p.bid || '?') + 'x' + l.q).sort().join(',');
 async function calcularFrete() {
   const ls = linhas(), el = document.getElementById('f-cep'), cep = (el ? el.value : '').replace(/\D/g, '');
@@ -1295,7 +1299,7 @@ async function calcularFrete() {
     else if (j && j.erro === 'grande') S.freteErr = 'Este pedido não cabe em uma caixa dos Correios. Fale com a loja pelo WhatsApp.';
     else if (j && j.erro === 'cep') S.freteErr = 'CEP não encontrado. Confira e tente de novo.';
     else if (!r.ok || !op.length) S.freteErr = 'Não deu para calcular o frete agora. Tente de novo em instantes.';
-    else { S.fretes = op.map((o) => ({ id: Number(o.id) | 0, nome: texto(o.nome, 30), preco: Math.round(Number(o.preco) * 100) / 100, prazo: Number(o.prazo) | 0 })); S.freteCep = cep; S.freteK = freteChave(ls, cep); S.frete = S.fretes[0]; }
+    else { S.fretes = op.map((o) => ({ id: Number(o.id) | 0, nome: texto(o.nome, 30), preco: Math.round(Number(o.preco) * 100) / 100, prazo: Number(o.prazo) | 0 })); S.freteCep = cep; S.freteK = freteChave(ls, cep); if (Number(j.preparo) > 0 && Number(j.postagem) > 0) S.prazos = { preparo: Math.min(30, Number(j.preparo) | 0), postagem: Math.min(30, Number(j.postagem) | 0) }; S.frete = S.fretes[0]; }
   } catch (e) { S.freteErr = 'Não deu para calcular o frete agora. Tente de novo em instantes.'; }
   abrirSacola();
 }
@@ -1326,10 +1330,10 @@ function abrirSacola() {
       ${lj && (lj.retira || lj.entrega) ? `<div class="seg${FRETE_LOJAS.includes(lj.id) && lj.retira && lj.entrega ? ' s3' : ''}" role="group" aria-label="Como receber">${lj.retira ? `<button type="button" data-como="retirada" aria-pressed="${S.como === 'retirada'}">${IC.store}Retirar na loja</button>` : ''}${lj.entrega ? `<button type="button" data-como="entrega" aria-pressed="${S.como === 'entrega'}">${IC.truck}${FRETE_LOJAS.includes(lj.id) ? 'Uber ou 99' : 'Entrega por app'}</button>` : ''}${FRETE_LOJAS.includes(lj.id) ? `<button type="button" data-como="correios" aria-pressed="${S.como === 'correios'}">${IC.caixa}Correios</button>` : ''}</div>` : ''}
       ${lj && S.como === 'correios' ? `<div class="fld">CEP de entrega<div style="display:flex;gap:8px"><input class="inp" id="f-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" value="${esc(cepFmt(S.freteCep || dados.cep || ''))}" style="flex:1"><button type="button" class="btn btn-s" data-frete style="width:auto">Calcular</button></div></div>
         ${S.freteErr ? `<div class="err" role="alert">${esc(S.freteErr)}</div>` : ''}
-        ${S.fretes ? `<div class="seg fo" role="group" aria-label="Tipo de envio">${S.fretes.map((o, i) => `<button type="button" data-fop="${i}" aria-pressed="${S.frete === o}"><span>${esc(o.nome)} · ${brl(o.preco)}</span>${o.prazo ? `<small>${o.prazo} ${o.prazo === 1 ? 'dia útil' : 'dias úteis'}</small>` : ''}</button>`).join('')}</div>
+        ${S.fretes ? `<div class="seg fo" role="group" aria-label="Tipo de envio">${S.fretes.map((o, i) => `<button type="button" data-fop="${i}" aria-pressed="${S.frete === o}"><span>${esc(o.nome)} · ${brl(o.preco)}</span>${o.prazo ? `<small>até ${dias(o.prazo)}</small>` : ''}</button>`).join('')}</div>
         <label class="fld">Endereço completo<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, complemento, bairro e cidade">${esc(dados.end || '')}</textarea></label>` : ''}
-        <p class="note">Envio pelos Correios a partir da loja ${esc(lj.nome)}. O prazo conta depois que a loja confirmar o Pix e postar o pedido.</p>` : ''}
-      ${lj && S.como === 'retirada' ? `<p class="note">Pronto para retirada em até 1 dia útil. A loja avisa você pelo WhatsApp.${lj.endereco ? '<br>' + esc(lj.endereco) : ''}</p>` : ''}
+        <p class="note">Envio pelos Correios a partir da loja ${esc(lj.nome)}. O prazo já inclui ${dias(S.prazos.preparo)} para preparar e ${dias(S.prazos.postagem)} para postar, contando da confirmação do Pix.</p>` : ''}
+      ${lj && S.como === 'retirada' ? `<p class="note">Pronto para retirada em até ${dias(S.prazos.preparo)}, depois que a loja confirmar o Pix. A loja avisa você pelo WhatsApp.${lj.endereco ? '<br>' + esc(lj.endereco) : ''}</p>` : ''}
       ${S.como === 'entrega' ? `<label class="fld">Endereço de entrega<textarea class="inp" id="f-end" rows="2" maxlength="300" placeholder="Rua, número, bairro e ponto de referência">${esc(dados.end || '')}</textarea></label><p class="note"><b>Entrega por aplicativo (Uber ou 99), por conta da cliente.</b></p>${lj && lj.notaEntrega ? `<p class="note">${esc(lj.notaEntrega)}</p>` : ''}` : ''}
       <label class="fld">Seu nome<input class="inp" id="f-nome" maxlength="120" autocomplete="name" value="${esc(dados.nome || '')}"></label>
       <label class="fld">Seu WhatsApp (com DDD)<input class="inp" id="f-tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="21 98888-7777" value="${esc(dados.tel || '')}"></label>
@@ -1380,7 +1384,7 @@ async function enviarPedido() {
     const lojaWa = lc.whatsapp || S.c.atendimento, totalPed = Math.round(((Number(j && j.subtotal) || 0) + fr) * 100) / 100, pix = pixCopiaCola(lc.pix || S.c.pix, totalPed, num);
     const msg = ['Olá, Bella Mix! Quero finalizar meu pedido pelo site.', '', `*Pedido nº ${num}* · ${lj.nome}`,
       ...itens.map((i) => `• ${Number(i.qty) || 0}x ${texto(i.name, 150)} · ${brl(Number(i.total) || 0)}`), ...(coresTxt(ls) ? ['🎨 ' + coresTxt(ls)] : []), '',
-      ...(fr ? [`Produtos: ${brl(Number(j && j.subtotal) || 0)}`, `Frete Correios ${S.frete.nome}: ${brl(fr)}`] : []), `*Total: ${brl(totalPed)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), cor ? `Envio pelos Correios (${S.frete.nome}${S.frete.prazo ? ', ' + S.frete.prazo + (S.frete.prazo === 1 ? ' dia útil' : ' dias úteis') : ''}) · CEP ${cepFmt(S.freteCep)}: ${g('f-end')}` : S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
+      ...(fr ? [`Produtos: ${brl(Number(j && j.subtotal) || 0)}`, `Frete Correios ${S.frete.nome}: ${brl(fr)}`] : []), `*Total: ${brl(totalPed)}*`, ...(conta ? brindeProgresso(Number(j && j.subtotal) || 0).todos.map((x) => `🎁 Brinde: ${x.nome}`) : []), cor ? `Envio pelos Correios (${S.frete.nome}${S.frete.prazo ? ', até ' + dias(S.frete.prazo) : ''}) · CEP ${cepFmt(S.freteCep)}: ${g('f-end')}` : S.como === 'entrega' ? `Entrega por app (Uber/99), por conta da cliente: ${g('f-end')}` : `Retirada na loja ${lj.nome}`,
       'Pagamento: Pix', `Nome: ${g('f-nome')} · WhatsApp: ${g('f-tel')}`, ...(g('f-obs') ? [`Obs.: ${g('f-obs')}`] : []), '', '📎 Segue o comprovante do Pix.'].join('\n');
     S.sacola = {}; guarda.set('bm-sacola', S.sacola); S.frete = null; S.fretes = null;
     if (uuid(j && j.id)) { const mp = guarda.get('bm-pedidos', []); guarda.set('bm-pedidos', [{ id: uuid(j.id), n: num, pix, wa: lojaWa, loja: lj.nome, total: totalPed }, ...(Array.isArray(mp) ? mp : []).filter((x) => x && x.id !== j.id)].slice(0, 20)); }

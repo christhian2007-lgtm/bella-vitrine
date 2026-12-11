@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGN+v25c1x7lakj5GFt0lwXGtJY4ZumT0mLLnwwwT3A='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3y83NiRRtv3M5CU7Fq8f7rUIcynFsJoMIFzkh6npyg0='; style-src 'unsafe-inline'; img-src 'self' data: https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; media-src 'self' https://bella-anjo.christhian-2007.workers.dev https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; connect-src 'self' https://iutpfqjkrpyblvtdzaza.supabase.co https://yijwqrrrelkairtibrtt.supabase.co; manifest-src 'self'; font-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bella Mix: qualquer produto por R$ 10,00. Monte sua sacola e peça pelo WhatsApp. Lojas em Guaratiba, Paciência e ParkShopping Campo Grande.">
@@ -1365,7 +1365,7 @@ function pixCopiaCola(chave, total, pedido) {
   chave = String(chave || '').trim(); if (!chave || !(total > 0)) return '';
   const f = (id, v) => id + String(v.length).padStart(2, '0') + v;
   const ped = 'PED' + String(pedido || 0).replace(/\D/g, '').slice(0, 20);
-  let s = f('00', '01') + f('26', f('00', 'BR.GOV.BCB.PIX') + f('01', chave)) + f('52', '0000') + f('53', '986') + f('54', total.toFixed(2)) +
+  let s = f('00', '01') + f('01', '11') + f('26', f('00', 'br.gov.bcb.pix') + f('01', chave)) + f('52', '0000') + f('53', '986') + f('54', total.toFixed(2)) +
     f('58', 'BR') + f('59', 'BELLA MIX') + f('60', 'RIO DE JANEIRO') + f('62', f('05', ped)) + '6304';
   let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let b = 0; b < 8; b++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
   return s + c.toString(16).toUpperCase().padStart(4, '0');

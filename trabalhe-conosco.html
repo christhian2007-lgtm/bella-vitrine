@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tZwyQjQ4tv0AiGGb2CrKsm8AMk1DUvnqiC+Feg/1wvc='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3NY2FGNgAigKA0QlxcEjAwPhVKGSJJ09mQps4Mhnk20='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Trabalhe na Bella Mix: vaga de vendedora no ParkShopping Campo Grande. Envie seu currículo pelo celular.">
@@ -56,6 +56,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .msg.err{background:var(--badbg);color:var(--bad)}
 .done{text-align:center;padding:28px 18px}
 .done h2{font:700 24px var(--disp);color:var(--berry);margin-bottom:8px}
+[hidden]{display:none!important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{color:var(--mu);font-size:13px;text-align:center;margin-top:18px}
 footer a{color:var(--berry)}
@@ -95,10 +96,16 @@ footer a{color:var(--berry)}
       <label>Bairro onde mora<input id="bairro" name="bairro" maxlength="120" placeholder="Ex.: Campo Grande" required></label>
       <fieldset><legend>Mora perto do ParkShopping Campo Grande?</legend>
         <div class="opts"><label><input type="radio" name="perto" value="sim">Sim</label><label><input type="radio" name="perto" value="nao">Não</label></div></fieldset>
-      <fieldset><legend>Aceita a escala 5x2, com fins de semana?</legend>
-        <div class="opts"><label><input type="radio" name="aceita_5x2" value="sim">Sim</label><label><input type="radio" name="aceita_5x2" value="nao">Não</label></div></fieldset>
-      <label>Horários disponíveis<textarea id="disponibilidade" name="disponibilidade" maxlength="260" placeholder="Ex.: manhã e tarde; posso fechar a loja"></textarea></label>
-      <label>Já trabalhou com vendas ou cosméticos? <small>Conte em poucas linhas</small><textarea id="experiencia" name="experiencia" maxlength="600"></textarea></label>
+      <fieldset><legend>Você tem facilidade com redes sociais, para gravar, aparecer em fotos e criar conteúdo sobre a nossa loja?</legend>
+        <div class="opts"><label><input type="radio" name="redes" value="sim">Sim</label><label><input type="radio" name="redes" value="nao">Não</label></div></fieldset>
+      <fieldset><legend>Você tem disponibilidade de horário?</legend>
+        <div class="opts"><label><input type="radio" name="disponivel" value="sim">Sim</label><label><input type="radio" name="disponivel" value="nao">Não</label></div></fieldset>
+      <label>Quais horários? <small>(opcional)</small><textarea id="disponibilidade" name="disponibilidade" maxlength="260" placeholder="Ex.: manhã e tarde; posso fechar a loja"></textarea></label>
+      <fieldset><legend>Já trabalhou com vendas?</legend>
+        <div class="opts"><label><input type="radio" name="vendas" value="sim">Sim</label><label><input type="radio" name="vendas" value="nao">Não</label></div></fieldset>
+      <label id="perf" hidden>Como foi a sua performance em vendas?<textarea id="experiencia" name="experiencia" maxlength="600" placeholder="Ex.: batia as metas todo mês"></textarea></label>
+      <label id="ult">Como foi o seu último emprego? <small>Em uma frase</small><input id="ultimo_emprego" name="ultimo_emprego" maxlength="200"></label>
+      <label class="ok-lgpd"><input type="checkbox" id="primeiro"><span>É o meu primeiro emprego</span></label>
       <label>Pretensão salarial <small>(opcional)</small><input id="pretensao" name="pretensao" maxlength="60"></label>
 
       <h2>Currículo com foto</h2>
@@ -164,6 +171,8 @@ footer a{color:var(--berry)}
       arq.curriculo = b; arq.previa = null; mostrar(b);
     } catch (e) { erro('Não deu para abrir este arquivo. Tente uma foto do currículo.'); }
   }));
+  document.querySelectorAll('input[name=vendas]').forEach((x) => x.addEventListener('change', () => { $('perf').hidden = x.value !== 'sim'; }));
+  $('primeiro').addEventListener('change', () => { $('ult').hidden = $('primeiro').checked; });
   const MSG = { idade: 'A vaga é para maiores de 18 anos.', bairro: 'Informe o bairro onde você mora.', nascimento: 'Informe a data de nascimento.',
     email: 'Confira o e-mail.', repetido: 'Recebemos um currículo seu há pouco tempo. Obrigada! Aguarde nosso contato.', tipo: 'Envie o currículo como foto ou PDF.', sem_foto: 'Não encontramos uma foto 3x4 no seu currículo. Coloque uma foto sua de rosto, de frente, e envie de novo.', nao_curriculo: 'O arquivo não parece um currículo. Envie a foto ou o PDF do seu currículo.',
     tamanho: 'Arquivo muito grande ou inválido. Tente outra foto.', muitas_tentativas: 'Muitas tentativas. Tente de novo mais tarde.', lgpd: 'Marque a autorização para enviar.' };
@@ -177,12 +186,18 @@ footer a{color:var(--berry)}
     if (n > lim) return erro(MSG.idade);
     if (v('bairro').length < 3) return erro(MSG.bairro);
     if (!r('perto')) return erro('Responda se mora perto do ParkShopping Campo Grande.');
-    if (!r('aceita_5x2')) return erro('Responda se aceita a escala 5x2.');
+    if (!r('redes')) return erro('Responda sobre as redes sociais.');
+    if (!r('disponivel')) return erro('Responda se tem disponibilidade de horário.');
+    if (!r('vendas')) return erro('Responda se já trabalhou com vendas.');
+    if (r('vendas') === 'sim' && v('experiencia').length < 3) return erro('Conte como foi a sua performance em vendas.');
+    if (!$('primeiro').checked && v('ultimo_emprego').length < 3) return erro('Conte em uma frase como foi o seu último emprego, ou marque "É o meu primeiro emprego".');
     if (!arq.curriculo) return erro('Adicione o currículo com foto.');
     if (!$('lgpd').checked) return erro(MSG.lgpd);
     const fd = new FormData();
-    ['nome', 'whatsapp', 'email', 'nascimento', 'bairro', 'disponibilidade', 'experiencia', 'pretensao'].forEach((k) => fd.append(k, v(k)));
-    fd.append('perto', r('perto')); fd.append('aceita_5x2', r('aceita_5x2')); fd.append('lgpd', 'sim');
+    ['nome', 'whatsapp', 'email', 'nascimento', 'bairro', 'disponibilidade', 'pretensao'].forEach((k) => fd.append(k, v(k)));
+    fd.append('experiencia', r('vendas') === 'sim' ? v('experiencia') : ''); fd.append('ultimo_emprego', $('primeiro').checked ? '' : v('ultimo_emprego'));
+    fd.append('primeiro_emprego', $('primeiro').checked ? 'sim' : 'nao');
+    fd.append('perto', r('perto')); ['redes', 'disponivel', 'vendas'].forEach((k) => fd.append(k, r(k))); fd.append('lgpd', 'sim');
     fd.append('site', document.querySelector('input[name=site]').value);
     fd.append('curriculo', arq.curriculo, arq.previa ? 'curriculo.pdf' : 'curriculo.jpg');
     if (arq.previa) fd.append('previa', arq.previa, 'pagina1.jpg');

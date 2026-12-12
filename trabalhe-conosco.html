@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3NY2FGNgAigKA0QlxcEjAwPhVKGSJJ09mQps4Mhnk20='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NI3lgFPEfOa4CYDxtpS+GX66CClqnyh9Lcp0c+lDCDI='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Trabalhe na Bella Mix: vaga de vendedora no ParkShopping Campo Grande. Envie seu currículo pelo celular.">
@@ -98,9 +98,8 @@ footer a{color:var(--berry)}
         <div class="opts"><label><input type="radio" name="perto" value="sim">Sim</label><label><input type="radio" name="perto" value="nao">Não</label></div></fieldset>
       <fieldset><legend>Você tem facilidade com redes sociais, para gravar, aparecer em fotos e criar conteúdo sobre a nossa loja?</legend>
         <div class="opts"><label><input type="radio" name="redes" value="sim">Sim</label><label><input type="radio" name="redes" value="nao">Não</label></div></fieldset>
-      <fieldset><legend>Você tem disponibilidade de horário?</legend>
-        <div class="opts"><label><input type="radio" name="disponivel" value="sim">Sim</label><label><input type="radio" name="disponivel" value="nao">Não</label></div></fieldset>
-      <label>Quais horários? <small>(opcional)</small><textarea id="disponibilidade" name="disponibilidade" maxlength="260" placeholder="Ex.: manhã e tarde; posso fechar a loja"></textarea></label>
+      <label>Se você fosse gravar um vídeo para ajudar a vender um produto da loja, como faria? <small>Sabe gravar e editar? Usaria algum aplicativo, como CapCut, Canva ou InShot?</small><textarea id="conteudo" name="conteudo" maxlength="600"></textarea></label>
+      <label>Se você tivesse uma meta de vendas para bater, como começaria o mês e como terminaria o mês?<textarea id="meta_plano" name="meta_plano" maxlength="600"></textarea></label>
       <fieldset><legend>Já trabalhou com vendas?</legend>
         <div class="opts"><label><input type="radio" name="vendas" value="sim">Sim</label><label><input type="radio" name="vendas" value="nao">Não</label></div></fieldset>
       <label id="perf" hidden>Como foi a sua performance em vendas?<textarea id="experiencia" name="experiencia" maxlength="600" placeholder="Ex.: batia as metas todo mês"></textarea></label>
@@ -187,17 +186,18 @@ footer a{color:var(--berry)}
     if (v('bairro').length < 3) return erro(MSG.bairro);
     if (!r('perto')) return erro('Responda se mora perto do ParkShopping Campo Grande.');
     if (!r('redes')) return erro('Responda sobre as redes sociais.');
-    if (!r('disponivel')) return erro('Responda se tem disponibilidade de horário.');
+    if (v('conteudo').length < 3) return erro('Conte como você gravaria um vídeo para ajudar a vender.');
+    if (v('meta_plano').length < 3) return erro('Conte como você começaria e terminaria o mês para bater a meta.');
     if (!r('vendas')) return erro('Responda se já trabalhou com vendas.');
     if (r('vendas') === 'sim' && v('experiencia').length < 3) return erro('Conte como foi a sua performance em vendas.');
     if (!$('primeiro').checked && v('ultimo_emprego').length < 3) return erro('Conte em uma frase como foi o seu último emprego, ou marque "É o meu primeiro emprego".');
     if (!arq.curriculo) return erro('Adicione o currículo com foto.');
     if (!$('lgpd').checked) return erro(MSG.lgpd);
     const fd = new FormData();
-    ['nome', 'whatsapp', 'email', 'nascimento', 'bairro', 'disponibilidade', 'pretensao'].forEach((k) => fd.append(k, v(k)));
+    ['nome', 'whatsapp', 'email', 'nascimento', 'bairro', 'conteudo', 'meta_plano', 'pretensao'].forEach((k) => fd.append(k, v(k)));
     fd.append('experiencia', r('vendas') === 'sim' ? v('experiencia') : ''); fd.append('ultimo_emprego', $('primeiro').checked ? '' : v('ultimo_emprego'));
     fd.append('primeiro_emprego', $('primeiro').checked ? 'sim' : 'nao');
-    fd.append('perto', r('perto')); ['redes', 'disponivel', 'vendas'].forEach((k) => fd.append(k, r(k))); fd.append('lgpd', 'sim');
+    fd.append('perto', r('perto')); ['redes', 'vendas'].forEach((k) => fd.append(k, r(k))); fd.append('lgpd', 'sim');
     fd.append('site', document.querySelector('input[name=site]').value);
     fd.append('curriculo', arq.curriculo, arq.previa ? 'curriculo.pdf' : 'curriculo.jpg');
     if (arq.previa) fd.append('previa', arq.previa, 'pagina1.jpg');

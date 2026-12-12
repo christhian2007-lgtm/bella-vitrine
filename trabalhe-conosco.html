@@ -2,15 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NI3lgFPEfOa4CYDxtpS+GX66CClqnyh9Lcp0c+lDCDI='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2a/FvcCiO2cB3CBg796oKFSXWzNkWSrlqEyX+x9H1TA='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://iutpfqjkrpyblvtdzaza.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Trabalhe na Bella Mix: vaga de vendedora no ParkShopping Campo Grande. Envie seu currículo pelo celular.">
+<meta name="description" content="Trabalhe na Bella Mix: vagas de vendedora no ParkShopping Campo Grande e em Paciência, início imediato. Envie seu currículo pelo celular.">
 <meta name="theme-color" content="#FBF7F8">
 <link rel="icon" type="image/png" href="assets/borboleta-bellamix-branca.png">
 <link rel="canonical" href="https://bellamix10.com.br/trabalhe-conosco">
-<meta property="og:title" content="Trabalhe na Bella Mix · Vendedora no ParkShopping Campo Grande">
-<meta property="og:description" content="Escala 5x2. Envie seu currículo pelo celular.">
+<meta property="og:title" content="Trabalhe na Bella Mix · Vendedora no ParkShopping Campo Grande e em Paciência">
+<meta property="og:description" content="Início imediato. Envie seu currículo pelo celular.">
 <meta property="og:image" content="https://bellamix10.com.br/assets/compartilhar.jpg">
 <title>Trabalhe na Bella Mix · Vendedora</title>
 <style>
@@ -27,7 +27,11 @@ header img{width:36px;height:36px;border-radius:10px;background:var(--grad);padd
 h1{font:700 30px/1.15 var(--disp);margin:0 0 6px;color:var(--berry)}
 h2{font-size:17px;margin:0 0 12px}
 p{margin:0}
-.lead{color:var(--mu);margin-bottom:16px}
+.lead{color:var(--mu);margin-bottom:10px}
+.tag{display:inline-block;background:var(--berry);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;margin:0 0 16px}
+.zap p{margin:0 0 10px;color:var(--mu)}
+.zap .acts{display:grid;gap:8px}
+.zap .btn{margin:0;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
 .req{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .req li{display:flex;gap:10px;align-items:flex-start}
@@ -67,12 +71,18 @@ footer a{color:var(--berry)}
   <header><a href="/"><img src="assets/borboleta-bellamix-branca.png" alt="">Bella Mix</a></header>
   <main id="app">
     <h1>Trabalhe na Bella Mix</h1>
-    <p class="lead">Vaga de <b>vendedora</b> na loja do <b>ParkShopping Campo Grande</b>.</p>
+    <p class="lead">Vagas de <b>vendedora</b> nas lojas do <b>ParkShopping Campo Grande</b> e de <b>Paciência</b>.</p>
+    <p class="tag">Início imediato</p>
+    <section class="card zap" aria-labelledby="zap-t">
+      <h2 id="zap-t">Não conseguiu enviar pelo formulário?</h2>
+      <p>Mande o seu currículo com foto pelo WhatsApp da loja:</p>
+      <div class="acts"><a class="btn" href="https://wa.me/5521995612164?text=Ol%C3%A1!%20Quero%20enviar%20meu%20curr%C3%ADculo%20para%20a%20vaga%20de%20vendedora." target="_blank" rel="noopener noreferrer">WhatsApp loja Campo Grande</a><a class="btn" href="https://wa.me/5521971471281?text=Ol%C3%A1!%20Quero%20enviar%20meu%20curr%C3%ADculo%20para%20a%20vaga%20de%20vendedora." target="_blank" rel="noopener noreferrer">WhatsApp loja Paciência</a></div>
+    </section>
     <section class="card" aria-labelledby="req-t">
       <h2 id="req-t">Requisitos</h2>
       <ul class="req">
         <li><span>Ter <b>18 anos ou mais</b></span></li>
-        <li><span>Morar perto do <b>ParkShopping Campo Grande</b></span></li>
+        <li><span>Morar perto da loja: <b>ParkShopping Campo Grande</b> ou <b>Paciência</b></span></li>
         <li><span>Disponibilidade de <b>dias e horários</b></span></li>
         <li><span>Escala de trabalho <b>5x2</b></span></li>
       </ul>
@@ -94,7 +104,9 @@ footer a{color:var(--berry)}
       <label>E-mail <small>(opcional)</small><input id="email" name="email" type="email" autocomplete="email" maxlength="120"></label>
       <label>Data de nascimento<input id="nascimento" name="nascimento" type="date" required></label>
       <label>Bairro onde mora<input id="bairro" name="bairro" maxlength="120" placeholder="Ex.: Campo Grande" required></label>
-      <fieldset><legend>Mora perto do ParkShopping Campo Grande?</legend>
+      <fieldset><legend>Para qual loja?</legend>
+        <div class="opts"><label><input type="radio" name="unidade" value="parkshopping-cg">ParkShopping Campo Grande</label><label><input type="radio" name="unidade" value="paciencia">Paciência</label></div></fieldset>
+      <fieldset><legend>Mora perto dessa loja?</legend>
         <div class="opts"><label><input type="radio" name="perto" value="sim">Sim</label><label><input type="radio" name="perto" value="nao">Não</label></div></fieldset>
       <fieldset><legend>Você tem facilidade com redes sociais, para gravar, aparecer em fotos e criar conteúdo sobre a nossa loja?</legend>
         <div class="opts"><label><input type="radio" name="redes" value="sim">Sim</label><label><input type="radio" name="redes" value="nao">Não</label></div></fieldset>
@@ -184,7 +196,8 @@ footer a{color:var(--berry)}
     const n = new Date(v('nascimento') + 'T12:00:00'), lim = new Date(); lim.setFullYear(lim.getFullYear() - 18);
     if (n > lim) return erro(MSG.idade);
     if (v('bairro').length < 3) return erro(MSG.bairro);
-    if (!r('perto')) return erro('Responda se mora perto do ParkShopping Campo Grande.');
+    if (!r('unidade')) return erro('Escolha a loja da vaga.');
+    if (!r('perto')) return erro('Responda se mora perto da loja.');
     if (!r('redes')) return erro('Responda sobre as redes sociais.');
     if (v('conteudo').length < 3) return erro('Conte como você gravaria um vídeo para ajudar a vender.');
     if (v('meta_plano').length < 3) return erro('Conte como você começaria e terminaria o mês para bater a meta.');
@@ -197,7 +210,7 @@ footer a{color:var(--berry)}
     ['nome', 'whatsapp', 'email', 'nascimento', 'bairro', 'conteudo', 'meta_plano', 'pretensao'].forEach((k) => fd.append(k, v(k)));
     fd.append('experiencia', r('vendas') === 'sim' ? v('experiencia') : ''); fd.append('ultimo_emprego', $('primeiro').checked ? '' : v('ultimo_emprego'));
     fd.append('primeiro_emprego', $('primeiro').checked ? 'sim' : 'nao');
-    fd.append('perto', r('perto')); ['redes', 'vendas'].forEach((k) => fd.append(k, r(k))); fd.append('lgpd', 'sim');
+    fd.append('perto', r('perto')); ['unidade', 'redes', 'vendas'].forEach((k) => fd.append(k, r(k))); fd.append('lgpd', 'sim');
     fd.append('site', document.querySelector('input[name=site]').value);
     fd.append('curriculo', arq.curriculo, arq.previa ? 'curriculo.pdf' : 'curriculo.jpg');
     if (arq.previa) fd.append('previa', arq.previa, 'pagina1.jpg');
